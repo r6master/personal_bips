@@ -71,7 +71,7 @@ module.exports = app => {
     const { email } = req.body;
     const domain = email.split('@')[1];
     const company_data = await query.get_company_id_by_domain(domain);
-    const user_data = await query.get_user_by_value('email', email);
+    const user_data = await query.get_user_by_key('email', email);
 
     if (company_data.rowCount === 0) {
       role_id = null;

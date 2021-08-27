@@ -23,7 +23,7 @@ module.exports = app => {
   app.get('/api/user', AUTHENTICATE, async (req, res) => {
     try {
       const { id } = req.query;
-      const user = await query.get_user_by_value('id', id);
+      const user = await query.get_user_by_key('id', id);
       const group_roles = await query.get_user_group_and_role(id);
       const { password, ...without_password } = user.rows[0];
       const data = { ...without_password, group_roles: group_roles.rows };

@@ -17,7 +17,7 @@ passport.use(
   new JwtStrategy(jwt_options, async (req, payload, done) => {
     try {
       // Find user by email from db and get user's company & role
-      const user = await query.get_user_by_value('email', payload.claims.email);
+      const user = await query.get_user_by_key('email', payload.claims.email);
 
       // Send error if user is not found
       if (user.rowCount === 0) {
@@ -74,7 +74,7 @@ passport.use(
     async (email, password, done) => {
       try {
         // Find user by email from db
-        const user = await query.get_user_by_value('email', email);
+        const user = await query.get_user_by_key('email', email);
 
         // Send error if user is not found
         if (user.rowCount === 0) {

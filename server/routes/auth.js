@@ -105,7 +105,7 @@ module.exports = app => {
 
     try {
       // Check if email is already in use
-      const user = await query.get_user_by_value('email', email);
+      const user = await query.get_user_by_key('email', email);
 
       // Create user with encrypted password if email is not in use
       if (user.rowCount === 0) {

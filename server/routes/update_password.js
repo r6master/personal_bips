@@ -11,7 +11,7 @@ module.exports = app => {
       const { current_password, new_password } = req.body;
       const { email, id } = req.user;
 
-      const user = await query.get_user_by_value('email', email);
+      const user = await query.get_user_by_key('email', email);
       const match = await bcrypt.compare(
         current_password,
         user.rows[0].password

@@ -66,7 +66,7 @@ module.exports = app => {
   app.delete('/api/profile', AUTHENTICATE, async (req, res) => {
     try {
       const { id, password } = req.body;
-      const user = await query.get_user_by_value('id', id);
+      const user = await query.get_user_by_key('id', id);
       const match = await bcrypt.compare(password, user.rows[0].password);
 
       if (match) {
