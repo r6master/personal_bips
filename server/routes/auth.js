@@ -1,18 +1,9 @@
 const passport = require('passport');
 const bcrypt = require('bcryptjs');
 const query = require('../query');
-const fireauth = require('../utils/firebase');
-const admin = require('firebase-admin');
-const serviceAccount = require('../services/intellian-20f4f-firebase-adminsdk-hfjbm-bda3961ee1.json');
 const logger = require('../utils/logger')('auth.js');
 
 module.exports = app => {
-  // init firebase app
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-    databaseURL: 'https://intellian-20f4f.firebaseio.com',
-  });
-
   // 로그인
   app.put(
     '/api/login',
@@ -21,82 +12,23 @@ module.exports = app => {
     }),
     async (req, res) => {
       const {
-        id,
         email,
-        first_name,
-        last_name,
-        is_email_auth,
-        is_banned,
+        is_email_auth
       } = req.user;
-      const { module_id, ip_address, mac_address } = req.body;
 
       if (!is_email_auth) {
         logger.info(`Email is not verified: ${email}`);
         return res.status(200).send({ message: 'Email is not verified' });
       }
 
-      if (is_banned) {
-        logger.info(`Account is suspended: ${email}`);
-        return res
-          .status(200)
-          .send({ message: 'Your account has been suspended' });
-      }
-
-      const module_accessibility = await query.check_module_accessibility(
-        id,
-        module_id
-      );
-
-      if (!module_accessibility.rows[0].check_module_accessibility) {
-        logger.info(`Module is not accessible: ${module_id}`);
-        return res.status(200).send({
-          message: 'Accessible module and connected module does not match',
-        });
-      }
-
-      //fcreate firebase token
-      const additionalClaims = {
-        premiumAccount: true,
-        email,
-        first_name,
-        last_name,
-      };
-
-      admin
-        .auth()
-        .createCustomToken(id, additionalClaims)
-        .then(async function (token) {
-          // Sign in using custom token
-          fireauth.signInWithCustomToken(token).catch(err => logger.error(err));
-
-          // Save log info to db
-          await query.create_user_log({
-            ip_address,
-            mac_address,
-            module_id,
-            user_id: id,
-          });
-          logger.info(
-            `User log saved: ${JSON.stringify({
-              ip_address,
-              mac_address,
-              module_id,
-              user_id: id,
-            })}`
-          );
-          logger.info(`User login: ${JSON.stringify(req.user)}`);
-          // Send token back to client
-          return res.status(200).send({
-            ...req.user,
-            token,
-            iat: new Date().getTime(),
-            message: '',
-          });
-        })
-        .catch(function (err) {
-          logger.error('There was an error while creating custom token');
-          return res.status(400).send(err);
-        });
+      logger.info(`User login: ${JSON.stringify(req.user)}`);
+      // Send token back to client
+      return res.status(200).send({
+        ...req.user,
+        token,
+        iat: new Date().getTime(),
+        message: '',
+      });  
     }
   );
 
@@ -115,25 +47,14 @@ module.exports = app => {
           }
 
           let new_user;
-          const domain = email.split('@')[1];
-          const company_data = await query.get_company_id_by_domain(domain);
 
-          if (company_data.rowCount === 0) {
-            new_user = await query.create_user(
-              email,
-              hash,
-              first_name,
-              last_name
-            );
-          } else {
-            new_user = await query.create_user(
-              email,
-              hash,
-              first_name,
-              last_name,
-              company_data.rows[0].company_id
-            );
-          }
+          new_user = await query.create_user(
+            email,
+            hash,
+            first_name,
+            last_name
+          );
+        
 
           logger.info(`New account created: ${email}`);
           return res.status(201).send({

@@ -1,7 +1,7 @@
 {
-  "name": "cms",
+  "name": "ai-voucher",
   "version": "1.0.0",
-  "description": "CMS",
+  "description": "ai-voucher",
   "main": "app.js",
   "scripts": {
     "build": "npm run build --prefix client",

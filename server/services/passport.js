@@ -4,13 +4,12 @@ const JwtStrategy = require('passport-jwt').Strategy;
 const ExtractJwt = require('passport-jwt').ExtractJwt;
 const bcrypt = require('bcryptjs');
 const query = require('../query');
-const serviceAccount = require('./intellian-20f4f-firebase-adminsdk-hfjbm-bda3961ee1.json');
 
 const jwt_options = {
   jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-  algorithms: ['RS256'],
-  secretOrKey: serviceAccount.private_key,
-  passReqToCallback: true,
+  secretOrKey: 'ai-secret',
+  issuer: 'admin@zinnotech.com',
+  audience: 'zinnotech.com'
 };
 
 passport.use(
@@ -29,36 +28,9 @@ passport.use(
         return done(err);
       } else {
         // Set req.user to user_data. Any routes that use passport.authenticate('jwt') middleware can now have access to req.user object
-        req.user = user.rows[0];
+        // req.user = user.rows[0];
 
-        let group_roles;
-
-        if (req.user.is_system_admin) {
-          group_roles = await query.get_all_groups();
-        } else {
-          group_roles = await query.get_all_groups_by_company_id(
-            req.user.company_id
-          );
-        }
-        const all_menus = await query.get_accessible_menu_list(req.user.id);
-        const get_menu_by_level = menu_type =>
-          all_menus.rows.filter(({ type }) => type === menu_type);
-        const level_1_menus = get_menu_by_level('MENU_L1');
-        const level_2_menus = get_menu_by_level('MENU_L2');
-        const level_3_menus = get_menu_by_level('MENU_L3');
-        const buttons = all_menus.rows.filter(({ type }) => type === 'BUTTON');
-        const user_data = {
-          ...req.user,
-          group_roles: group_roles.rows,
-          menu: {
-            level_1_menus,
-            level_2_menus,
-            level_3_menus,
-            buttons,
-          },
-        };
-        const { password, ...user_info } = user_data;
-        return done(null, user_info);
+        return done(null,  user.rows[0]);
       }
     } catch (err) {
       return done(err);

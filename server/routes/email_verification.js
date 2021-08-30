@@ -44,7 +44,6 @@ module.exports = app => {
         }
 
         await query.verify_user_email(email);
-        await query.create_user_role(user_id, role_id);
         logger.info(`Email verified: ${email}`);
         return res.status(200).send(`
           <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
@@ -67,25 +66,12 @@ module.exports = app => {
   });
 
   app.post('/api/request_verification', async (req, res) => {
-    let role_id;
     const { email } = req.body;
-    const domain = email.split('@')[1];
-    const company_data = await query.get_company_id_by_domain(domain);
     const user_data = await query.get_user_by_key('email', email);
-
-    if (company_data.rowCount === 0) {
-      role_id = null;
-    } else {
-      const default_role = await query.get_company_default_role(
-        company_data.rows[0].company_id
-      );
-      role_id = default_role.rows[0].id;
-    }
 
     jwt.sign(
       {
         email,
-        role_id,
         user_id: user_data.rows[0].id,
       },
       'supersecretkey',
