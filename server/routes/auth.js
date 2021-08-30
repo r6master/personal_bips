@@ -24,10 +24,7 @@ module.exports = app => {
       logger.info(`User login: ${JSON.stringify(req.user)}`);
       // Send token back to client
       return res.status(200).send({
-        ...req.user,
-        token,
-        iat: new Date().getTime(),
-        message: '',
+        ...req.user
       });  
     }
   );
