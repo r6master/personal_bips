@@ -1,10 +1,8 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { Link, withRouter } from 'react-router-dom';
-import { Avatar, Drawer, Icon } from 'antd';
+import { Avatar, Icon } from 'antd';
 import { selectModule } from '../../actions';
-import NotificationIcon from './NotificationIcon';
-import NotificationList from './NotificationList';
 import SubMenu from './SubMenu';
 import styles from './Sidebar.module.css';
 import SidebarItem from './SidebarItem';
@@ -156,18 +154,6 @@ class Sidebar extends Component {
                 parent_feature_id === getLevel2Menus(feature_id)[0]?.feature_id
             );
 
-            if (feature_name === 'Notification') {
-              return (
-                <div
-                  key={feature_id}
-                  className={styles.SVGIconContainer}
-                  onClick={this.toggleDrawer}
-                >
-                  <NotificationIcon />
-                </div>
-              );
-            }
-
             if (feature_name === 'My') {
               return (
                 <Link
@@ -216,16 +202,6 @@ class Sidebar extends Component {
       <div className={styles.SidebarContainer}>
         <div className={styles.Sidebar}>{this.renderMenu()}</div>
         <SubMenu collapsed={this.state.collapsed} />
-        <Drawer
-          title='Notifications'
-          width={360}
-          placement='left'
-          closable={true}
-          onClose={this.toggleDrawer}
-          visible={this.state.isDrawerVisible}
-        >
-          <NotificationList />
-        </Drawer>
       </div>
     );
   }
