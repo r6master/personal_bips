@@ -8,17 +8,19 @@ import styles from './AppLayout.module.css';
 const { Content } = Layout;
 
 class AppLayout extends Component {
-  render() {
-    return (
-      <Layout className={styles.Layout}>
-        <Content className={styles.Content}>{this.props.children}</Content>
-      </Layout>
-    );
-  }
+    render() {
+        return (
+            <Layout className={styles.Layout}>
+                <Content className={styles.Content}>{this.props.children}</Content>
+            </Layout>
+        );
+    }
 }
 
 function mapStateToProps({ current_user }) {
-  return { current_user };
+    return {
+        current_user,
+    };
 }
 
 export default connect(mapStateToProps)(AppLayout);
