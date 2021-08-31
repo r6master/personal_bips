@@ -2,51 +2,64 @@ const bcrypt = require('bcryptjs');
 const passport = require('passport');
 const query = require('../query');
 const logger = require('../utils/logger')('update_password.js');
-const AUTHENTICATE = passport.authenticate('jwt', { session: false });
+const AUTHENTICATE = passport.authenticate('jwt', {
+    session: false
+});
 
 module.exports = app => {
-  // update password from profile security page
-  app.put('/api/update_password', AUTHENTICATE, async (req, res) => {
-    try {
-      const { current_password, new_password } = req.body;
-      const { email, id } = req.user;
+    // update password from profile security page
+    app.put('/api/update_password', AUTHENTICATE, async (req, res) => {
+        try {
+            const {
+                current_password,
+                new_password
+            } = req.body;
+            const {
+                email,
+                id
+            } = req.user;
 
-      const user = await query.get_user_by_key('email', email);
-      const match = await bcrypt.compare(
-        current_password,
-        user.rows[0].password
-      );
+            const user = await query.get_user_by_key('email', email);
+            const match = await bcrypt.compare(
+                current_password,
+                user.rows[0].password
+            );
 
-      if (match) {
-        bcrypt.hash(new_password, 8, async (err, hash) => {
-          if (err) return next(err);
-          logger.info(`Password updated: ${id}`);
-          await query.update_user_password(hash, id);
-          return res
-            .status(200)
-            .send({ message: 'Password has been successfully updated' });
-        });
-      } else {
-        logger.info('The current password you entered is incorrect');
-        return res.status(200).send({
-          message: 'Error: The current password you entered is incorrect',
-        });
-      }
-    } catch (err) {
-      logger.error(`Error while updating password: ${err}`);
-      return res.status(400).send(err);
-    }
-  });
+            if (match) {
+                bcrypt.hash(new_password, 8, async (err, hash) => {
+                    if (err) return next(err);
+                    logger.info(`Password updated: ${id}`);
+                    await query.update_user_password(hash, id);
+                    return res
+                        .status(200)
+                        .send({
+                            message: 'Password has been successfully updated'
+                        });
+                });
+            } else {
+                logger.info('The current password you entered is incorrect');
+                return res.status(200).send({
+                    message: 'Error: The current password you entered is incorrect',
+                });
+            }
+        } catch (err) {
+            logger.error(`Error while updating password: ${err}`);
+            return res.status(400).send(err);
+        }
+    });
 
-  // update password from email
-  app.post('/api/update_password', async (req, res, next) => {
-    try {
-      const { password, id } = req.body;
-      bcrypt.hash(password, 8, async (err, hash) => {
-        if (err) return next(err);
-        await query.update_user_password(hash, id);
-        logger.info(`Password updated: ${id}`);
-        return res.status(200).send(`
+    // update password from email
+    app.post('/api/update_password', async (req, res, next) => {
+        try {
+            const {
+                password,
+                id
+            } = req.body;
+            bcrypt.hash(password, 8, async (err, hash) => {
+                if (err) return next(err);
+                await query.update_user_password(hash, id);
+                logger.info(`Password updated: ${id}`);
+                return res.status(200).send(`
           <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
             <div>
               <img src='/icon/logo_zinnotech.png' alt='logo' />
@@ -59,10 +72,10 @@ module.exports = app => {
             </div>
           </div>
         `);
-      });
-    } catch (err) {
-      logger.error(`Error while updating password: ${err}`);
-      return res.status(400).send(err);
-    }
-  });
+            });
+        } catch (err) {
+            logger.error(`Error while updating password: ${err}`);
+            return res.status(400).send(err);
+        }
+    });
 };

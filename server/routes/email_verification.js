@@ -5,16 +5,20 @@ const query = require('../query');
 const config = require('../../config/keys');
 
 module.exports = app => {
-  app.get('/api/request_verification', async (req, res) => {
-    const { token } = req.query;
-    if (!token) {
-      return res.status(200).send({ message: 'Error: No token was given' });
-    }
-    try {
-      jwt.verify(token, 'supersecretkey', async (err, decoded) => {
-        if (err) {
-          logger.info('Email verification link expired');
-          return res.status(200).send(`
+    app.get('/api/request_verification', async (req, res) => {
+        const {
+            token
+        } = req.query;
+        if (!token) {
+            return res.status(200).send({
+                message: 'Error: No token was given'
+            });
+        }
+        try {
+            jwt.verify(token, 'supersecretkey', async (err, decoded) => {
+                if (err) {
+                    logger.info('Email verification link expired');
+                    return res.status(200).send(`
             <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
               <div>
                 <img src='/icon/logo_zinnotech.png' alt='logo' />
@@ -24,14 +28,18 @@ module.exports = app => {
               </div>
             </div>
           `);
-        }
+                }
 
-        const { email, role_id, user_id } = decoded;
-        const is_verified = await query.check_if_verified_email(email);
+                const {
+                    email,
+                    role_id,
+                    user_id
+                } = decoded;
+                const is_verified = await query.check_if_verified_email(email);
 
-        if (is_verified.rows[0].is_email_auth) {
-          logger.info('Email already verified');
-          return res.status(200).send(`
+                if (is_verified.rows[0].is_email_auth) {
+                    logger.info('Email already verified');
+                    return res.status(200).send(`
             <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
               <div>
                 <img src='/icon/logo_zinnotech.png' alt='logo' />
@@ -41,11 +49,11 @@ module.exports = app => {
               </div>
             </div>
           `);
-        }
+                }
 
-        await query.verify_user_email(email);
-        logger.info(`Email verified: ${email}`);
-        return res.status(200).send(`
+                await query.verify_user_email(email);
+                logger.info(`Email verified: ${email}`);
+                return res.status(200).send(`
           <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
             <div>
               <img src='/icon/logo_zinnotech.png' alt='logo' />
@@ -58,32 +66,34 @@ module.exports = app => {
             </div>
           </div>
         `);
-      });
-    } catch (err) {
-      logger.error(`Error while verifiying email: ${err}`);
-      return res.status(400).send(err);
-    }
-  });
+            });
+        } catch (err) {
+            logger.error(`Error while verifiying email: ${err}`);
+            return res.status(400).send(err);
+        }
+    });
 
-  app.post('/api/request_verification', async (req, res) => {
-    const { email } = req.body;
-    const user_data = await query.get_user_by_key('email', email);
+    app.post('/api/request_verification', async (req, res) => {
+        const {
+            email
+        } = req.body;
+        const user_data = await query.get_user_by_key('email', email);
 
-    jwt.sign(
-      {
-        email,
-        user_id: user_data.rows[0].id,
-      },
-      'supersecretkey',
-      { expiresIn: '1h' },
-      async (err, token) => {
-        if (err) return res.status(400).send(err);
-        try {
-          const mail_options = {
-            from: 'noreply@zinnotech.com',
-            to: email,
-            subject: 'Please verify your email for zinnoHUB',
-            html: `
+        jwt.sign({
+                email,
+                user_id: user_data.rows[0].id,
+            },
+            'supersecretkey', {
+                expiresIn: '1h'
+            },
+            async (err, token) => {
+                if (err) return res.status(400).send(err);
+                try {
+                    const mail_options = {
+                        from: 'noreply@zinnotech.com',
+                        to: email,
+                        subject: 'Please verify your email for zinnoHUB',
+                        html: `
             <p>We've received a request to verify your email account.</p>
             <p>Click the link below to verify the email address. This link will expire in 1 hour.</p>
             <button style='padding: 1em; background-color: #1890ff; border-radius: 0.5em; border: none'>
@@ -93,17 +103,19 @@ module.exports = app => {
             <p>Thank you,</p>
             <p>Your zinnoHUB team</p>
           `,
-          };
-          await transporter.sendMail(mail_options);
-          logger.info(`Verification email sent: ${email}`);
-          return res
-            .status(200)
-            .send({ message: 'Verification email successfully sent' });
-        } catch (err) {
-          logger.error(`Error while sending verification email: ${err}`);
-          return res.status(400).send(err);
-        }
-      }
-    );
-  });
+                    };
+                    await transporter.sendMail(mail_options);
+                    logger.info(`Verification email sent: ${email}`);
+                    return res
+                        .status(200)
+                        .send({
+                            message: 'Verification email successfully sent'
+                        });
+                } catch (err) {
+                    logger.error(`Error while sending verification email: ${err}`);
+                    return res.status(400).send(err);
+                }
+            }
+        );
+    });
 };
