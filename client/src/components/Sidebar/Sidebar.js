@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { Link, withRouter } from 'react-router-dom';
-import { Avatar, Icon } from 'antd';
+import { Avatar } from 'antd';
 import { selectModule } from '../../actions';
 import SubMenu from './SubMenu';
 import styles from './Sidebar.module.css';
@@ -36,41 +36,9 @@ class Sidebar extends Component {
         let selectedMenu;
         let selectedMenuId;
         const { pathname } = this.props.location;
-        if (pathname.includes('/analytics/')) {
-            selectedMenu = 'Analytics';
-            selectedMenuId = 5000;
-        }
-        if (pathname.includes('/arc/')) {
-            selectedMenu = 'ARC';
-            selectedMenuId = 1000;
-        }
-        if (pathname.includes('/resource/')) {
-            selectedMenu = 'Asset';
-            selectedMenuId = 2000;
-        }
-        if (pathname.includes('/guide/')) {
-            selectedMenu = 'Guide';
-            selectedMenuId = 3000;
-        }
-        if (pathname.includes('/job/')) {
-            selectedMenu = 'Job';
-            selectedMenuId = 4000;
-        }
-        if (pathname.includes('/report/')) {
-            selectedMenu = 'Job';
-            selectedMenuId = 4000;
-        }
         if (pathname.includes('/profile/')) {
             selectedMenu = 'Personal';
             selectedMenuId = 8000;
-        }
-        if (pathname.includes('/company/')) {
-            selectedMenu = 'Setting';
-            selectedMenuId = 6000;
-        }
-        if (pathname.includes('/group/')) {
-            selectedMenu = 'Setting';
-            selectedMenuId = 6000;
         }
         if (pathname.includes('/user/')) {
             selectedMenu = 'Setting';
@@ -104,44 +72,9 @@ class Sidebar extends Component {
             this.props.level2Menus.filter(
                 ({ parent_feature_id }) => parent_feature_id === feature_id,
             );
-        const topMenu = filterMainMenus(['ARC', 'Asset']);
-        const middleMenu = filterMainMenus(['Guide', 'Job', 'Analytics']);
         const bottomMenu = filterMainMenus(['Setting', 'Notification', 'My']);
         return (
             <div className={styles.BasicMenu}>
-                <div>
-                    <div className={styles.ToggleContainer} onClick={this.handleSidebarToggle}>
-                        <Icon type={this.state.collapsed ? 'caret-right' : 'caret-left'} />
-                    </div>
-                    {topMenu.map(({ feature_id, feature_name, icon_name }) => {
-                        return (
-                            <SidebarItem
-                                featureId={feature_id}
-                                featureName={feature_name}
-                                handleClick={this.handleMenuSelect}
-                                iconName={icon_name}
-                                key={feature_id}
-                                selectedMenu={this.state.selectedMenu}
-                                url={getLevel2Menus(feature_id)[0]?.url}
-                            />
-                        );
-                    })}
-                </div>
-                <div>
-                    {middleMenu.map(({ feature_id, feature_name, icon_name }) => {
-                        return (
-                            <SidebarItem
-                                featureId={feature_id}
-                                featureName={feature_name}
-                                handleClick={this.handleMenuSelect}
-                                iconName={icon_name}
-                                key={feature_id}
-                                selectedMenu={this.state.selectedMenu}
-                                url={getLevel2Menus(feature_id)[0]?.url}
-                            />
-                        );
-                    })}
-                </div>
                 <div className={styles.BottomMenuContainer}>
                     {bottomMenu.map(({ feature_id, feature_name, icon_name }) => {
                         const level3Menus = this.props.level3Menus.filter(

@@ -5,15 +5,19 @@ const query = require('../query');
 const config = require('../../config/keys');
 
 module.exports = app => {
-  app.get('/api/reset_password', async (req, res) => {
-    const { token } = req.query;
-    if (!token)
-      return res.status(200).send({ message: 'Error: No token was given' });
-    try {
-      jwt.verify(token, 'supersecretkey', (err, decoded) => {
-        if (err) {
-          logger.error('Reset password link expired');
-          return res.status(200).send(`
+    app.get('/api/reset_password', async (req, res) => {
+        const {
+            token
+        } = req.query;
+        if (!token)
+            return res.status(200).send({
+                message: 'Error: No token was given'
+            });
+        try {
+            jwt.verify(token, 'supersecretkey', (err, decoded) => {
+                if (err) {
+                    logger.error('Reset password link expired');
+                    return res.status(200).send(`
             <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
               <div>
                 <img src='/icon/logo_zinnotech.png' alt='logo' />
@@ -23,8 +27,8 @@ module.exports = app => {
               </div>
             </div>
           `);
-        }
-        return res.status(200).send(`
+                }
+                return res.status(200).send(`
           <div style='height: 80vh; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center'>
             <div>
               <img src='/icon/logo_zinnotech.png' alt='logo' />
@@ -71,40 +75,53 @@ module.exports = app => {
             </script>
           </div>
         `);
-      });
-    } catch (err) {
-      logger.error(`Error while resetting password: ${err}`);
-      return res.status(400).send(err);
-    }
-  });
+            });
+        } catch (err) {
+            logger.error(`Error while resetting password: ${err}`);
+            return res.status(400).send(err);
+        }
+    });
 
-  app.post('/api/reset_password', async (req, res) => {
-    const { email, first_name } = req.body;
-    const valid_email = await query.get_user_by_key('email', email);
+    app.post('/api/reset_password', async (req, res) => {
+        const {
+            email,
+            first_name
+        } = req.body;
+        const valid_email = await query.get_user_by_key('email', email);
 
-    if (valid_email.rowCount === 0)
-      return res.status(200).send({ message: 'Error: Email not found' });
-    if (
-      valid_email.rows[0].first_name.toLowerCase() !== first_name.toLowerCase()
-    )
-      return res
-        .status(200)
-        .send({ message: 'Error: First name does not match' });
+        if (valid_email.rowCount === 0)
+            return res.status(200).send({
+                message: 'Error: Email not found'
+            });
+        if (
+            valid_email.rows[0].first_name.toLowerCase() !== first_name.toLowerCase()
+        )
+            return res
+                .status(200)
+                .send({
+                    message: 'Error: First name does not match'
+                });
 
-    const { id } = valid_email.rows[0];
+        const {
+            id
+        } = valid_email.rows[0];
 
-    jwt.sign(
-      { email, first_name, id },
-      'supersecretkey',
-      { expiresIn: '1h' },
-      async (err, token) => {
-        if (err) return res.status(400).send(err);
-        try {
-          const mail_options = {
-            from: 'noreply@zinnotech.com',
-            to: email,
-            subject: 'Reset your password for zinnoHUB',
-            html: `
+        jwt.sign({
+                email,
+                first_name,
+                id
+            },
+            'supersecretkey', {
+                expiresIn: '1h'
+            },
+            async (err, token) => {
+                if (err) return res.status(400).send(err);
+                try {
+                    const mail_options = {
+                        from: 'noreply@zinnotech.com',
+                        to: email,
+                        subject: 'Reset your password for zinnoHUB',
+                        html: `
             <p>We've received a request to reset your password.</p>
             <p>Click the link below to setup a new password. This link will expire in 1 hour.</p>
             <a href='${config.server_address}/api/reset_password?token=${token}' style='text-decoration: none;'>
@@ -114,17 +131,19 @@ module.exports = app => {
             <p>Thank you,</p>
             <p>Your zinnoHUB team.</p>
           `,
-          };
-          logger.info(`Reset password email sent: ${email}`);
-          await transporter.sendMail(mail_options);
-          return res
-            .status(200)
-            .send({ message: 'Password reset email successfully sent' });
-        } catch (err) {
-          logger.error(`Error while sending reset password email: ${err}`);
-          return res.status(400).send(err);
-        }
-      }
-    );
-  });
+                    };
+                    logger.info(`Reset password email sent: ${email}`);
+                    await transporter.sendMail(mail_options);
+                    return res
+                        .status(200)
+                        .send({
+                            message: 'Password reset email successfully sent'
+                        });
+                } catch (err) {
+                    logger.error(`Error while sending reset password email: ${err}`);
+                    return res.status(400).send(err);
+                }
+            }
+        );
+    });
 };
