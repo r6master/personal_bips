@@ -43,6 +43,13 @@ const query = {
         pool.query('UPDATE users SET is_email_auth = TRUE WHERE email = $1', [
             email,
         ]),
+
+    get_user: () =>
+        pool.query(
+            `select row_number() over(order by email asc) as sn, email, concat(first_name||' '|| last_name) as name
+            from users
+            order by email asc`
+        ),
 };
 
 module.exports = query;

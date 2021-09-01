@@ -7,12 +7,11 @@ const query = require('../query');
 const logger = require('../utils/logger')('profile.js');
 
 module.exports = app => {
-    app.get('/api/test', isLoggedIn, (req, res) => {
+    app.get('/api/test', isLoggedIn, async (req, res) => {
         try {
-            logger.info(`${req.user.email} accessed test router`);
-            return res.status(201).send({
-                message: `${req.user.email} accessed test router`
-            });
+            const users = await query.get_user();
+
+            return res.status(200).send(users.rows);
         } catch (err) {
             logger.error(`Error : ${err}`);
             return res.status(400).send(err);

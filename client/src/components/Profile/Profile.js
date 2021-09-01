@@ -146,8 +146,8 @@ class Profile extends Component {
                     description,
                 });
                 if (is_success) {
-                    await axios.get('/api/logout');
                     window.location.href = '/';
+                    await axios.get('/api/logout');
                 }
             } catch (error) {
                 notification.error({

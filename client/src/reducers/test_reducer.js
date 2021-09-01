@@ -5,7 +5,7 @@ import {
 } from '../actions/types';
 
 const INITIAL_STATE = {
-    data: '',
+    data: [],
     is_fetching: null,
     error_msg: null,
 };
@@ -27,7 +27,7 @@ const testReducer = (state = INITIAL_STATE, { type, payload }) => {
         case FETCH_TEST_DATA_FAIL:
             return {
                 ...state,
-                data: '',
+                data: [],
                 is_fetching: false,
                 error_msg: payload,
             };
