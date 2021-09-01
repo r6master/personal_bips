@@ -1,15 +1,12 @@
 const bcrypt = require('bcryptjs');
-const passport = require('passport');
 const query = require('../query');
 const logger = require('../utils/logger')('update_password.js');
-const AUTHENTICATE = passport.authenticate('jwt', {
-    session: false
-});
+const { isLoggedIn } = require('./middleware');
 
 module.exports = app => {
     // update password from profile security page
     app.put('/api/update_password',  async (req, res) => {
-        AUTHENTICATE
+        isLoggedIn
         try {
             const {
                 current_password,

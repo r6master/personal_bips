@@ -1,8 +1,5 @@
 const passport = require('passport');
-const {
-    isLoggedIn,
-    isNotLoggedIn
-} = require('./middleware');
+const { isLoggedIn, isNotLoggedIn } = require('./middleware');
 const bcrypt = require('bcryptjs');
 const query = require('../query');
 const logger = require('../utils/logger')('auth.js');

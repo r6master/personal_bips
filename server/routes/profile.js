@@ -1,15 +1,13 @@
 const passport = require('passport');
 const fs = require('fs');
 const bcrypt = require('bcryptjs');
-const AUTHENTICATE = passport.authenticate('jwt', {
-    session: false
-});
+const { isLoggedIn } = require('./middleware');
 const query = require('../query');
 const logger = require('../utils/logger')('profile.js');
 
 module.exports = app => {
     app.put('/api/profile', async (req, res) => {
-        AUTHENTICATE
+        isLoggedIn
         try {
             const {
                 id,
@@ -37,7 +35,7 @@ module.exports = app => {
     });
 
     app.delete('/api/profile', async (req, res) => {
-        AUTHENTICATE
+        isLoggedIn
         try {
             const {
                 id,
