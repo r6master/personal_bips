@@ -15,6 +15,7 @@ const Profile = lazy(() => import('./Profile'));
 const SignupForm = lazy(() => import('./SignupForm'));
 const TermsOfService = lazy(() => import('./TermsOfService'));
 const UserDetail = lazy(() => import('./UserDetail'));
+const TestComponent = lazy(() => import('./TestComponent'));
 
 const styles = {
     layout: { height: '100vh' },
@@ -107,6 +108,11 @@ class App extends Component {
                                             return <TermsOfService {...props} />;
                                         }
                                     }}
+                                />
+                                <PrivateRouteWithModule
+                                    path="/test/testpage"
+                                    component={TestComponent}
+                                    featureID={6100}
                                 />
                                 <PrivateRouteWithModule
                                     path="/profile/info"

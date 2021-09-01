@@ -2,6 +2,18 @@ const menu = [{
     "level_1_menus": [
         {
             "company_id": null,
+            "feature_id": 6000,
+            "parent_feature_id": null,
+            "type": "MENU_L1",
+            "feature_name": "TestMenu",
+            "is_sa_only": false,
+            "is_for_ca": false,
+            "html_object_id": null,
+            "icon_name": 'arc.svg',
+            "url": null
+        },
+        {
+            "company_id": null,
             "feature_id": 8000,
             "parent_feature_id": null,
             "type": "MENU_L1",
@@ -14,6 +26,18 @@ const menu = [{
         }
     ],
     "level_2_menus": [
+        {
+            "company_id": null,
+            "feature_id": 6100,
+            "parent_feature_id": 6000,
+            "type": "MENU_L2",
+            "feature_name": "TestMiddleMenu",
+            "is_sa_only": false,
+            "is_for_ca": false,
+            "html_object_id": null,
+            "icon_name": null,
+            "url": "/test/testpage"
+        },
         {
             "company_id": null,
             "feature_id": 8100,
@@ -41,7 +65,18 @@ const menu = [{
         }
     ],
     "level_3_menus": [
-
+        {
+            "company_id": null,
+            "feature_id": 6101,
+            "parent_feature_id": 6100,
+            "type": "MENU_L3",
+            "feature_name": "TestPage",
+            "is_sa_only": false,
+            "is_for_ca": false,
+            "html_object_id": null,
+            "icon_name": null,
+            "url": "/test/testpage"
+        },
     ],
     "buttons": [{
             "company_id": null,

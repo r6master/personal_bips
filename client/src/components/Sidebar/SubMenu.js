@@ -80,7 +80,6 @@ class SubMenu extends Component {
                                     key={feature_id}
                                     onClick={async () => {
                                         await axios.get('/api/logout');
-                                        localStorage.setItem('__ZINNOHUB_TOKEN__', '');
                                         window.location.href = '/';
                                     }}
                                 >

@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { Link, withRouter } from 'react-router-dom';
-import { Avatar } from 'antd';
+import { Avatar, Icon } from 'antd';
 import { selectModule } from '../../actions';
 import SubMenu from './SubMenu';
 import styles from './Sidebar.module.css';
@@ -40,8 +40,8 @@ class Sidebar extends Component {
             selectedMenu = 'Personal';
             selectedMenuId = 8000;
         }
-        if (pathname.includes('/user/')) {
-            selectedMenu = 'Setting';
+        if (pathname.includes('/test/')) {
+            selectedMenu = 'TestMenu';
             selectedMenuId = 6000;
         }
         this.setState({ selectedMenu, selectedMenuId });
@@ -72,9 +72,28 @@ class Sidebar extends Component {
             this.props.level2Menus.filter(
                 ({ parent_feature_id }) => parent_feature_id === feature_id,
             );
+        const topMenu = filterMainMenus(['TestMenu']);
         const bottomMenu = filterMainMenus(['Setting', 'Notification', 'My']);
         return (
             <div className={styles.BasicMenu}>
+                <div>
+                    <div className={styles.ToggleContainer} onClick={this.handleSidebarToggle}>
+                        <Icon type={this.state.collapsed ? 'caret-right' : 'caret-left'} />
+                    </div>
+                    {topMenu.map(({ feature_id, feature_name, icon_name }) => {
+                        return (
+                            <SidebarItem
+                                featureId={feature_id}
+                                featureName={feature_name}
+                                handleClick={this.handleMenuSelect}
+                                iconName={icon_name}
+                                key={feature_id}
+                                selectedMenu={this.state.selectedMenu}
+                                url={getLevel2Menus(feature_id)[0]?.url}
+                            />
+                        );
+                    })}
+                </div>
                 <div className={styles.BottomMenuContainer}>
                     {bottomMenu.map(({ feature_id, feature_name, icon_name }) => {
                         const level3Menus = this.props.level3Menus.filter(

@@ -37,19 +37,6 @@ class Profile extends Component {
         this.handleUpdatePasswordModalClose = this.handleUpdatePasswordModalClose.bind(this);
     }
 
-    componentDidMount() {
-        // 사용자의 profile image가 있을시 이미지 설정
-        if (this.props.current_user.data.profile_url) {
-            this.setState({
-                profileUrl: `/${this.props.current_user.data.profile_url}`,
-            });
-        } else {
-            this.setState({
-                profileUrl: null,
-            });
-        }
-    }
-
     handleSubmit(e) {
         e.preventDefault();
         this.props.form.validateFields(async (err, value) => {
@@ -57,14 +44,11 @@ class Profile extends Component {
                 this.setState({
                     isSubmitting: true,
                 });
-                const { id, profile_url } = this.props.current_user.data;
+                const { id } = this.props.current_user.data;
                 try {
                     const formData = {
                         ...value,
-                        id,
-                        profile_url,
-                        blob: this.state.blob,
-                        is_avatar_changed: this.state.isAvatarChanged,
+                        id
                     };
                     await axios.put('/api/profile', formData);
                     await this.props.fetchCurrentUserData();
@@ -200,7 +184,7 @@ class Profile extends Component {
 
     render() {
         const { getFieldDecorator, isFieldsTouched } = this.props.form;
-        const { first_name, last_name, profile_url, email, title, telephone } =
+        const { first_name, last_name, email, title, telephone } =
             this.props.current_user.data;
 
         if (this.props.current_user.data === '') {
