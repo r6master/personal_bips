@@ -2,8 +2,7 @@ const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const bcrypt = require('bcryptjs');
 const query = require('../query');
-
-
+const menu = require('../utils/menu');
 
 const verifyCrediential = async (email, password, done) => {
     try {
@@ -52,7 +51,10 @@ const verifyPassport = async (id, done) => {
         if (result.rowCount === 0) {
             message = 'Please check email address';
         } else {
-            user = result.rows[0];
+            const user = {
+                ...result.rows[0],
+                menu: menu[0],
+              };
 
             return done(error, user, message);
         }
@@ -71,7 +73,8 @@ module.exports = () => {
     // local strategy
     passport.use(new LocalStrategy({
         usernameField: 'email',
-        passwordField: 'password'
+        passwordField: 'password',
+        menu: menu
     }, verifyCrediential));
 };
 

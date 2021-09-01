@@ -8,7 +8,8 @@ const query = require('../query');
 const logger = require('../utils/logger')('profile.js');
 
 module.exports = app => {
-    app.put('/api/profile', AUTHENTICATE, async (req, res) => {
+    app.put('/api/profile', async (req, res) => {
+        AUTHENTICATE
         try {
             const {
                 id,
@@ -35,7 +36,8 @@ module.exports = app => {
         }
     });
 
-    app.delete('/api/profile', AUTHENTICATE, async (req, res) => {
+    app.delete('/api/profile', async (req, res) => {
+        AUTHENTICATE
         try {
             const {
                 id,
