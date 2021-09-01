@@ -4,7 +4,6 @@ const {
     isNotLoggedIn
 } = require('./middleware');
 const bcrypt = require('bcryptjs');
-// const jwt = require('jsonwebtoken');
 const query = require('../query');
 const logger = require('../utils/logger')('auth.js');
 
@@ -30,7 +29,7 @@ module.exports = app => {
 
                 const {
                     email,
-                    is_email_auth
+                    is_email_auth,
                 } = user;
 
                 if (!is_email_auth) {
@@ -116,6 +115,8 @@ module.exports = app => {
     });
 
     app.get(
-        '/api/current_user', isLoggedIn, (req, res) => res.status(200).send(req.user)
+        '/api/current_user', isLoggedIn, (req, res) => {
+            return res.status(200).send(req.user)
+        }
     );
 };

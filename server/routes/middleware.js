@@ -11,6 +11,6 @@ exports.isNotLoggedIn = (req, res, next) => {
         next();
     } else {
         const message = encodeURIComponent('Already logged in');
-        res.redirect(`/?error=${message}`);
+        next();
     }
 };

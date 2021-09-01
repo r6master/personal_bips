@@ -19,7 +19,7 @@ class PrivateRouteWithModule extends Component {
         if (is_fetching === null || error_msg) return null;
         if (
             is_fetching === false &&
-            !this.props.current_user.data.is_system_admin &&
+            this.props.current_user.data !== 'Needs login' &&
             !allMenus.find(({ feature_id }) => feature_id === featureID)
         ) {
             return (

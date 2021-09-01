@@ -48,7 +48,7 @@ class App extends Component {
                                     path="/"
                                     render={() => {
                                         // 현재 사용자 정보가 있을시 레벨 1~3 단계 접근 가능 메뉴를 하나로 취합 & feature_id로 sort
-                                        if (this.props.current_user.data) {
+                                        if (this.props.current_user.data !== 'Needs login' && this.props.current_user.data) {
                                             const allMenus = [
                                                 ...this.props.level1Menus,
                                                 ...this.props.level2Menus,
@@ -68,10 +68,6 @@ class App extends Component {
                                                             icon="logout"
                                                             onClick={async () => {
                                                                 await axios.get('/api/logout');
-                                                                localStorage.setItem(
-                                                                    '__ZINNOHUB_TOKEN__',
-                                                                    '',
-                                                                );
                                                                 window.location.href = '/';
                                                             }}
                                                         >

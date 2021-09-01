@@ -49,7 +49,7 @@ class LoginForm extends Component {
                 };
                 try {
                     const request = await axios.put('/api/login', formData);
-                    const { message, token } = request.data;
+                    const { message } = request.data;
                     if (message === 'Email is not verified') {
                         this.setState({
                             isVerificationModalVisible: true,
@@ -69,7 +69,6 @@ class LoginForm extends Component {
                             isSubmitting: false,
                         });
                     } else {
-                        localStorage.setItem('__ZINNOHUB_TOKEN__', token);
                         window.location.href = '/';
                     }
                 } catch (err) {

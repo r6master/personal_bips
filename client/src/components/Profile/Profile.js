@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import axios from 'axios';
 import { Button, Form, Icon, Input, Modal, notification, Typography } from 'antd';
-import { authorizeRequest, fetchToken } from '../../utils/token';
 import { fetchCurrentUserData } from '../../actions';
 import ProfileSecurity from '../ProfileSecurity';
 import styles from './Profile.module.css';
@@ -67,7 +66,7 @@ class Profile extends Component {
                         blob: this.state.blob,
                         is_avatar_changed: this.state.isAvatarChanged,
                     };
-                    await axios.put('/api/profile', formData, authorizeRequest());
+                    await axios.put('/api/profile', formData);
                     await this.props.fetchCurrentUserData();
                     notification.success({
                         message: 'Your profile has been successfully updated',
@@ -151,9 +150,6 @@ class Profile extends Component {
         } else {
             try {
                 const request = await axios.delete('/api/profile', {
-                    headers: {
-                        Authorization: `Bearer ${fetchToken()}`,
-                    },
                     data: {
                         id: this.props.current_user.data.id,
                         password: this.state.password,
@@ -167,7 +163,6 @@ class Profile extends Component {
                 });
                 if (is_success) {
                     await axios.get('/api/logout');
-                    localStorage.setItem('__ZINNOHUB_TOKEN__', '');
                     window.location.href = '/';
                 }
             } catch (error) {

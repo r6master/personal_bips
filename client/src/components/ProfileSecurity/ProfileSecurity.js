@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import axios from 'axios';
 import { Button, Form, Input, notification } from 'antd';
-import { authorizeRequest } from '../../utils/token';
 import styles from './ProfileSecurity.module.css';
 
 class ProfileSecurity extends Component {
@@ -22,10 +21,10 @@ class ProfileSecurity extends Component {
             if (!err) {
                 this.setState({ isSubmitting: true });
                 try {
+                    axios.defaults.withCredentials = true;
                     const request = await axios.put(
                         '/api/update_password',
                         value,
-                        authorizeRequest(),
                     );
                     if (request.data.message.includes('Error'))
                         return this.setState({ isIncorrect: true });

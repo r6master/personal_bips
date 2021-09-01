@@ -2,9 +2,6 @@
 
 import axios from 'axios';
 import * as types from './types';
-import {
-    authorizeRequest
-} from '../utils/token';
 
 export const fetchCurrentUserData = () => async dispatch => {
     dispatch({
@@ -12,7 +9,7 @@ export const fetchCurrentUserData = () => async dispatch => {
         payload: true
     });
     try {
-        const request = await axios.get('/api/current_user', authorizeRequest());
+        const request = await axios.get('/api/current_user');
         const {
             data
         } = request;
@@ -51,7 +48,7 @@ export const fetchUserData = id => async dispatch => {
         payload: true
     });
     try {
-        const request = await axios.get(`/api/user?id=${id}`, authorizeRequest());
+        const request = await axios.get(`/api/user?id=${id}`);
         dispatch({
             type: types.FETCH_USER_DATA_SUCCESS,
             payload: request.data

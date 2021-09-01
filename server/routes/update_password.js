@@ -8,7 +8,8 @@ const AUTHENTICATE = passport.authenticate('jwt', {
 
 module.exports = app => {
     // update password from profile security page
-    app.put('/api/update_password', AUTHENTICATE, async (req, res) => {
+    app.put('/api/update_password',  async (req, res) => {
+        AUTHENTICATE
         try {
             const {
                 current_password,
