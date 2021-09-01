@@ -31,9 +31,7 @@ module.exports = app => {
                 }
 
                 const {
-                    email,
-                    role_id,
-                    user_id
+                    email
                 } = decoded;
                 const is_verified = await query.check_if_verified_email(email);
 
