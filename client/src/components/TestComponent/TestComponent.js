@@ -1,25 +1,21 @@
-import React, { useEffect,useState,useCallback } from 'react';
+import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import styles from './TestComponent.module.css';
+import { fetchTestData } from '../../actions';
+import TestComponentTable from './TestComponentTable';
 
 const TestComponent = () => {
     const dispatch = useDispatch();
-    //const products = useSelector(state => state.products);
+    const test = useSelector(state => state.test);
 
     useEffect(() => {
-      
-      // returned function will be called on component unmount 
-      return () => {
-        
-      }
-    });
+        dispatch(fetchTestData());
+    }, []);
 
-    
-    return(
+    return (
         <div>
-
+            <TestComponentTable />
         </div>
-    )
-}
-  
+    );
+};
+
 export default TestComponent;

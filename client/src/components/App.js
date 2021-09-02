@@ -14,7 +14,6 @@ const LandingPage = lazy(() => import('./LandingPage'));
 const Profile = lazy(() => import('./Profile'));
 const SignupForm = lazy(() => import('./SignupForm'));
 const TermsOfService = lazy(() => import('./TermsOfService'));
-const UserDetail = lazy(() => import('./UserDetail'));
 const TestComponent = lazy(() => import('./TestComponent'));
 
 const styles = {
@@ -49,7 +48,10 @@ class App extends Component {
                                     path="/"
                                     render={() => {
                                         // 현재 사용자 정보가 있을시 레벨 1~3 단계 접근 가능 메뉴를 하나로 취합 & feature_id로 sort
-                                        if (this.props.current_user.data !== 'Needs login' && this.props.current_user.data) {
+                                        if (
+                                            this.props.current_user.data !== 'Needs login' &&
+                                            this.props.current_user.data
+                                        ) {
                                             const allMenus = [
                                                 ...this.props.level1Menus,
                                                 ...this.props.level2Menus,
@@ -130,11 +132,6 @@ class App extends Component {
                                             return <SignupForm {...props} />;
                                         }
                                     }}
-                                />
-                                <PrivateRouteWithModule
-                                    path="/user/:id"
-                                    component={UserDetail}
-                                    featureID={6310}
                                 />
                                 {/* 위에 명시된 route 이외의 url을 입력하면 / path 로 강제이동 */}
                                 <Route exact path="*" render={() => <Redirect to="/" />} />
