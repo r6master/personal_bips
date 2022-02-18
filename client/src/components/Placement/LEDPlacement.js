@@ -339,7 +339,7 @@ const LEDPlacement = () => {
                         else if (i === 1) element['bin2'] = bin2Value;
                     }
 
-                    const request = await axios.get(
+                    const request = await axios.put(
                         '/api/placement_execution?product_code=' +
                             element['product_code'] +
                             '&algorithm=' +

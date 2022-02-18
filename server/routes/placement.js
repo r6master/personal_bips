@@ -5,32 +5,30 @@ const query = require("../query");
 const logger = require("../utils/logger")("profile.js");
 
 module.exports = (app) => {
-    app.get("/api/placement_order_master", isLoggedIn, async (req, res) => {
+    app.get("/api/products", isLoggedIn, async (req, res) => {
         try {
-            const order_master = await query.get_placement_order_master();
-            return res.status(200).send(order_master.rows);
+            const products = await query.get_product_list();
+            return res.status(200).send(products.rows);
         } catch (err) {
             logger.error(`Error : ${err}`);
             return res.status(400).send(err);
         }
     });
-    app.get("/api/placement_allocation_result", isLoggedIn, async (req, res) => {
+
+    app.get("/api/slots", isLoggedIn, async (req, res) => {
         try {
             const {
-                order_number,
                 product_code
             } = req.query;
-            const allocation_result =
-                await query.get_placement_allocation_result_by_order_number_product_code(
-                    order_number,
-                    product_code
-                );
-            return res.status(200).send(allocation_result.rows);
+
+            const slots = await query.get_slot_list(product_code);
+            return res.status(200).send(slots.rows);
         } catch (err) {
             logger.error(`Error : ${err}`);
             return res.status(400).send(err);
         }
     });
+
     app.get("/api/placement_result", isLoggedIn, async (req, res) => {
         try {
             const {
@@ -45,6 +43,7 @@ module.exports = (app) => {
             return res.status(400).send(err);
         }
     });
+
     app.get("/api/placement_detail", isLoggedIn, async (req, res) => {
         try {
             const placement_slot = await query.get_placement_detail_by_placement_id(
@@ -94,16 +93,8 @@ module.exports = (app) => {
             return res.status(400).send(err);
         }
     });
-    app.get("/api/placement_bom", isLoggedIn, async (req, res) => {
-        try {
-            const placement_bom = await query.get_placement_bom();
-            return res.status(200).send(placement_bom.rows);
-        } catch (err) {
-            logger.error(`Error : ${err}`);
-            return res.status(400).send(err);
-        }
-    });
-    app.get("/api/placement_execution", isLoggedIn, async (req, res) => {
+    
+    app.put("/api/placement_execution", isLoggedIn, async (req, res) => {
         try {
             const {
                 product_code,
@@ -112,7 +103,7 @@ module.exports = (app) => {
                 bin1_count,
                 bin2_count,
                 bin_coords,
-            } = req.query;
+            } = req.body;
 
             let coordsParam = "";
 
@@ -125,7 +116,6 @@ module.exports = (app) => {
                     coordsParam += element.slot_name + ":";
                     coordsParam += element.x + ":";
                     coordsParam += element.y + ":";
-                    coordsParam += element.string_restriction + ";";
                 });
             } else {
                 coordsParam = bin_coords;
@@ -219,7 +209,6 @@ module.exports = (app) => {
         try {
             const placement = await query.create_placement(
                 req.user.id,
-                req.body.order_number,
                 req.body.product_code
             );
 
