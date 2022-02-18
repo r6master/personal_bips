@@ -52,8 +52,12 @@ const query = {
         pool.query(`
                 DELETE FROM product_coord
                 WHERE product_code IN (${product_codes})
-            `),
-
+        `),
+    delete_placement:(placement_id) =>
+        pool.query(`
+        DELETE FROM placement
+        WHERE id = $1
+        `, [placement_id]),
 
     get_placement_result_by_product_code: (product_code) =>
     pool.query(

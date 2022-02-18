@@ -228,4 +228,20 @@ module.exports = (app) => {
             return res.status(400).send(err);
         }
     });
+
+
+    app.delete("/api/placement", isLoggedIn, async (req, res) => {
+        try {
+            const {
+                placement_id,
+            } = req.body;
+
+            await query.delete_placement(placement_id);
+            
+            return res.status(200).send("success");
+        } catch (err) {
+            logger.error(`Error : ${err}`);
+            return res.status(400).send(err);
+        }
+    });
 };
