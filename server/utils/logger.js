@@ -41,7 +41,7 @@ module.exports = fileName =>
         levels: customLevels,
         transports: [
             new transports.File({
-                filename: './logs/zinnohub.log',
+                filename: './logs/bips.log',
                 maxsize: 50000000, // 50MB
                 format: combine(
                     format(info => {

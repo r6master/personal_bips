@@ -1,58 +1,161 @@
 .FormContainer {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
 }
 
 .AddCompanyInput {
-    width: 20em !important;
+  width: 20em !important;
 }
 
 .GroupList {
-    padding: 0;
-    list-style-position: inside;
+  padding: 0;
+  list-style-position: inside;
 }
 
 .GroupInput {
-    width: 20em;
+  width: 20em;
 }
 
 .ModalBtn {
-    margin-top: 0.5em;
-    margin-right: 0.5em;
+  margin-top: 0.5em;
+  margin-right: 0.5em;
 }
 
 .UserRoleDropdown {
-    width: 17em !important;
+  width: 17em !important;
 }
 
 .UserInput {
-    width: 17em !important;
-    margin-right: 1em;
+  width: 17em !important;
+  margin-right: 1em;
 }
 
 .ModifyCompanyInput {
-    width: 20em;
+  width: 20em;
 }
 
 .Table {
-    margin: 1em 0;
+  margin: 1em 0;
 }
 
 .GroupBtn {
-    margin-left: 0.5em;
+  margin-left: 0.5em;
 }
 
 .AddUserInput {
-    width: 25em !important;
-    margin-right: 0.5em;
+  width: 25em !important;
+  margin-right: 0.5em;
 }
 
 .AllowedFileTypes {
-    margin-left: 0.5em;
+  margin-left: 0.5em;
 }
 
 .PreviewContainer {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+}
+
+.RowLayout {
+  display: flex;
+  flex-direction: row;
+}
+
+.title {
+  margin-top: 10px;
+  margin-left: 5px;
+  font-weight: 600 !important;
+  margin-bottom: 5px;
+}
+
+.binInput {
+  width: 200px;
+}
+
+.coordView {
+  width: 200px;
+  margin-left: 20px;
+}
+
+.PredictButton {
+  position: relative;
+  left: 80%;
+  width: 100px;
+  margin-top: 10px;
+}
+
+.buttonBox {
+  display: block;
+  position: relative;
+}
+
+.columnLayout {
+  display: flex;
+  flex-direction: column;
+}
+
+.rowLayout {
+  display: flex;
+  flex-direction: row;
+}
+
+.slotLabel {
+  margin-left: 5px;
+}
+
+.manualPlacementButton {
+  margin-left: auto;
+  float: right;
+  height: 30px;
+  margin-right: 5px;
+}
+
+.targetLayout {
+  display: flex;
+  flex-direction: column;
+  width: 10%;
+}
+
+.buttonLayout {
+  margin-top: 5px;
+  width: 90%;
+}
+
+.drawBox {
+  position: relative;
+  width: 33%;
+  padding-bottom: 33%;
+  margin-left: 10px;
+  border-style: solid;
+  border-color: #D5D5D5;
+}
+
+.drawSgv {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+}
+
+.circleStroke {
+  stroke: black;
+  stroke-width: 5px;
+}
+
+.logFrame {
+  width: auto;
+  height: 400px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-style: solid;
+  border-color: #D5D5D5;
+}
+
+.logBox {
+  margin-top: 5px;
 }

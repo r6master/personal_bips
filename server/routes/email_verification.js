@@ -90,7 +90,7 @@ module.exports = app => {
                     const mail_options = {
                         from: 'noreply@zinnotech.com',
                         to: email,
-                        subject: 'Please verify your email for zinnoHUB',
+                        subject: 'Please verify your email for BiPS',
                         html: `
             <p>We've received a request to verify your email account.</p>
             <p>Click the link below to verify the email address. This link will expire in 1 hour.</p>
@@ -99,7 +99,7 @@ module.exports = app => {
             </button>
             <p>If you didn't ask for verification, you can discard this email.</p>
             <p>Thank you,</p>
-            <p>Your zinnoHUB team</p>
+            <p>BiPS team</p>
           `,
                     };
                     await transporter.sendMail(mail_options);

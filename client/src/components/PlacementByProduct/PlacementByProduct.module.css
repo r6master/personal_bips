@@ -1,0 +1,215 @@
+.MainLayout {
+  width: 100%;
+  height: 100%;
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 0.5em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  display: block;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+
+.InfoLayout {
+  margin: 0.5em 0.8em;
+  overflow-y: scroll;
+}
+
+.title {
+  margin-top: 10px;
+  margin-left: 5px;
+  font-weight: 600 !important;
+  margin-bottom: 5px;
+}
+
+.TopLayout {
+  display: flex;
+}
+
+.OkButton {
+  margin-left: auto;
+  margin-right: 15px;
+  width: 80px;
+  height: 30px;
+}
+
+.LEDLayout {
+  width: 100%;
+  height: 500px;
+  border: 1px;
+  border-style: solid;
+  border-color: #D5D5D5;
+  border-bottom: none;
+}
+
+.LEDLayoutTop {
+  width: 100%;
+  height: 30px;
+  border-bottom: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: #D5D5D5;
+}
+
+.addButton {
+  float: right;
+  border: none;
+  height: 25px;
+}
+
+.addButton :disabled {
+  display: none;
+}
+
+
+.resultButton {
+  float: left;
+  height: 25px;
+  margin-top: 2px;
+  border: none;
+}
+
+.LEDLayoutMiddle {
+  display: block;
+  flex-direction: column;
+}
+
+.LeftContents {
+  position: relative;
+  width: 50%;
+  padding-left: 5px;
+  float: left;
+}
+
+.LeftTop {
+  height: 360px;
+}
+
+.RightContents {
+  width: 50%;
+  height: 470px;
+  float: right;
+  border-left: 1px;
+  border-left-style: solid;
+  border-left-color: #D5D5D5;
+  overflow-y: scroll;
+}
+
+.subTitle {
+  margin-top: 5px;
+  margin-left: 10px;
+  font-weight: 500 !important;
+  margin-bottom: 5px;
+}
+
+.binInput {
+  width: 40%;
+  margin: 10px;
+}
+
+.checkBox {
+  margin: 10px;
+}
+
+.algorithmRadioStyle {
+  margin-left: 10px;
+}
+
+.placementButton {
+  float: right;
+  margin-right: 10px;
+}
+
+.radiusInput {
+  width: 80%;
+  margin-left: 10px;
+}
+
+.radiusResult {
+  margin-left: 20px;
+  margin-top: 5px;
+}
+
+.resultView {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+
+.resultViewChart {
+  width: 200px;
+  height: 200px;
+  float: left;
+}
+
+.resultViewResult {
+  word-break: break-all;
+  overflow-y: scroll;
+
+}
+
+.resultViewChartFrame {
+  display: block;
+}
+
+.resultViewResultFrame {
+  display: flex;
+  flex-direction: column;
+}
+
+.ledResultLine {
+  display: block;
+  width: 97%;
+  height: 240px;
+  float: left;
+  margin: 10px;
+  border-style: solid;
+  border-color: #D5D5D5;
+  word-break: break-all;
+  overflow-y: scroll;
+}
+
+.manualBTNLayout {
+  width: auto;
+  height: 40px;
+}
+
+.manualButton {
+  float: right;
+  margin-right: 10px;
+  margin-top: 3px;
+  margin-bottom: 3px;
+}
+
+.led1_dot_chart {
+  width: 200px;
+  height: 200px;
+  border: 2px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-style: solid;
+  border-color: #D5D5D5;
+  float: left;
+}
+
+.led2_dot_chart {
+  width: 200px;
+  height: 200px;
+  border: 2px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-style: solid;
+  border-color: #D5D5D5;
+  float: left;
+}
+
+.led_dot_chart {
+  width: 200px;
+  height: 200px;
+  border: 2px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-style: solid;
+  border-color: #D5D5D5;
+  float: left;
+}

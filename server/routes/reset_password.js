@@ -120,7 +120,7 @@ module.exports = app => {
                     const mail_options = {
                         from: 'noreply@zinnotech.com',
                         to: email,
-                        subject: 'Reset your password for zinnoHUB',
+                        subject: 'Reset your password for BiPS',
                         html: `
             <p>We've received a request to reset your password.</p>
             <p>Click the link below to setup a new password. This link will expire in 1 hour.</p>
@@ -129,7 +129,7 @@ module.exports = app => {
             </a>
             <p>If you didn't ask to reset your password, you can discard this email.</p>
             <p>Thank you,</p>
-            <p>Your zinnoHUB team.</p>
+            <p>BiPS team.</p>
           `,
                     };
                     logger.info(`Reset password email sent: ${email}`);

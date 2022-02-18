@@ -14,7 +14,12 @@ const LandingPage = lazy(() => import('./LandingPage'));
 const Profile = lazy(() => import('./Profile'));
 const SignupForm = lazy(() => import('./SignupForm'));
 const TermsOfService = lazy(() => import('./TermsOfService'));
-const TestComponent = lazy(() => import('./TestComponent'));
+const DataUpload = lazy(() => import('./DataUpload'));
+const OrderMaster = lazy(() => import('./OrderMaster'));
+const Allocation = lazy(() => import('./Allocation'));
+const Placement = lazy(() => import('./Placement'));
+const PlacementByProduct = lazy(() => import('./PlacementByProduct'));
+const UserList = lazy(() => import('./UserList'));
 
 const styles = {
     layout: { height: '100vh' },
@@ -112,9 +117,38 @@ class App extends Component {
                                     }}
                                 />
                                 <PrivateRouteWithModule
-                                    path="/test/testpage"
-                                    component={TestComponent}
+                                    path="/process/dataupload"
+                                    component={DataUpload}
                                     featureID={6100}
+                                />
+                                <PrivateRouteWithModule
+                                    path="/process/ordermaster"
+                                    component={OrderMaster}
+                                    featureID={6100}
+                                />
+                                <PrivateRouteWithModule
+                                    path="/process/allocation"
+                                    component={Allocation}
+                                    featureID={6100}
+                                />
+                                <PrivateRouteWithModule
+                                    path="/process/placement/order"
+                                    component={Placement}
+                                    featureID={6100}
+                                />
+                                <PrivateRouteWithModule
+                                    path="/process/placement/product"
+                                    component={PlacementByProduct}
+                                    featureID={6100}
+                                />
+                                <PrivateRouteWithModule
+                                    path="/user/list"
+                                    component={
+                                        this.props.current_user.data.is_system_admin
+                                            ? UserList
+                                            : DataUpload
+                                    }
+                                    featureID={7100}
                                 />
                                 <PrivateRouteWithModule
                                     path="/profile/info"

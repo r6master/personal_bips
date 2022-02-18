@@ -6,6 +6,7 @@ import LoginForm from '../LoginForm';
 import SignupForm from '../SignupForm';
 import ResetPasswordModal from '../Modals/ResetPasswordModal';
 import styles from './LandingPage.module.css';
+import { version } from "../../config/version";
 
 const { Text } = Typography;
 
@@ -73,11 +74,11 @@ class LandingPage extends Component {
                         <div className={styles.LogoInputContainer}>
                             <img
                                 alt="logo"
-                                src="/icon/logo_zinnotech.png"
+                                src="/icon/logo_bae.png"
                                 className={styles.Logo}
                             />{' '}
                             <Text strong className={styles.Header}>
-                                Make Workforce Smarter{' '}
+                                Welcome to BiPS{' '}
                             </Text>{' '}
                             <LoginForm />
                             <Button
@@ -122,6 +123,8 @@ class LandingPage extends Component {
                     unVerifiedEmail={this.state.unVerifiedEmail}
                     onCancel={this.handleEmailModalClose}
                 />{' '}
+                <Text className={styles.Version}>Version {version}</Text>
+                <Text className={styles.Copyright}>Copyright© 2021. zinnoTech All Rights Reserved.</Text>
             </div>
         );
     }
