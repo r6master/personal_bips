@@ -1,6 +1,7 @@
 .TableContainer {
   width: 99%;
-  height: 100%;
+  /* height: 100%; */
+  height: 60%;
   background-color: #ffffff;
   padding: 0.5em 0.8em;
   border-radius: 0.5em;
@@ -24,7 +25,8 @@
 
 .Mainlayout {
   display: block;
-  height: 80%;
+  /* height: 60%; */
+  height: 100%;
 }
 
 .OrderMasterStyle {
@@ -92,7 +94,7 @@
 
 .logLayout {
   width: 99%;
-  height: 20%;
+  height: 40%;
   margin-top: 10px;
   background-color: #ffffff;
   padding: 0.5em 0.8em;
@@ -101,6 +103,7 @@
   display: block;
   word-break: break-all;
   overflow-y: scroll;
+  resize: vertical;
 }
 
 .logBox {

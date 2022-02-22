@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './PlacementByProduct.module.css';
 import PlacementByProductBom from './PlacementByProductBom';
-import PlacementByProductResult from './PlacementByProductResult';
+import BinQuantityHistory from './BinQuantityHistory';
 import LEDPlacementByProduct from './LEDPlacementByProduct';
 import {
     fetchPlacementBom,
@@ -11,9 +11,14 @@ import {
     resetSelectedItem,
     resetResult,
     resetResultCoord,
-    resetPlacementBom
+    resetPlacementBom,
 } from '../../actions';
-import PlacementByProductResultView from './PlacementByProductResultView';
+import PlacementByProductResultView from './ResultHistory';
+import ProductListTable from '../Common/ProductListTable';
+import { Tabs } from 'antd';
+import PlacementHistory from './PlacementHistory';
+
+const { TabPane } = Tabs;
 
 const PlacementByProduct = () => {
     const dispatch = useDispatch();
@@ -22,7 +27,7 @@ const PlacementByProduct = () => {
     useEffect(() => {
         dispatch(fetchPlacementBom());
         return () => {
-            dispatch(resetPlacementBom());
+            // dispatch(resetPlacementBom());
             dispatch(resetPlacementResultData());
             dispatch(resetLEDPlacements());
             dispatch(resetSelectedItem());
@@ -31,16 +36,32 @@ const PlacementByProduct = () => {
         };
     }, [dispatch]);
 
+    useEffect(() => {
+        console.log(placement.placement_result_coord);
+    }, [placement]);
+
     return (
         <div className={styles.MainLayout}>
             <div className={styles.InfoLayout}>
-                <PlacementByProductBom />
+                {/* <PlacementByProductBom />
                 <PlacementByProductResult />
-                {placement.placement_result_coord !== null && placement.placement_result_coord.length > 0 && <PlacementByProductResultView data={placement.placement_result_coord} />}
+                {placement.placement_result_coord !== null &&
+                    placement.placement_result_coord.length > 0 && (
+                        <PlacementByProductResultView data={placement.placement_result_coord} />
+                    )} */}
+                <ProductListTable />
             </div>
-            {placement.led_placements.map(item => {
+            <Tabs>
+                <TabPane tab="History" key="1">
+                    <PlacementHistory data={placement.placement_result_coord} />
+                </TabPane>
+                <TabPane tab="Placement" key="2">
+                    <span>sdasd</span>
+                </TabPane>
+            </Tabs>
+            {/* {placement.led_placements.map(item => {
                 return <LEDPlacementByProduct />;
-            })}
+            })} */}
         </div>
     );
 };

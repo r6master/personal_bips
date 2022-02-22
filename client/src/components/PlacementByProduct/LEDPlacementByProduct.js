@@ -449,7 +449,7 @@ const LEDPlacementByProduct = () => {
                 }
             });
             dispatch(setLEDPlacements(result));
-            setIsBinSelectDisabled(true)
+            setIsBinSelectDisabled(true);
         } catch (e) {
             notification.error({
                 message: e,
@@ -600,7 +600,7 @@ const LEDPlacementByProduct = () => {
                 title: '최종결과',
                 content: <div>{children}</div>,
                 onOk() {
-                    dispatch(fetchPlacementBom());
+                    // dispatch(fetchPlacementBom());
                     dispatch(resetPlacementResultData());
                     dispatch(resetLEDPlacements());
                     dispatch(resetSelectedItem());
@@ -769,18 +769,20 @@ const LEDPlacementByProduct = () => {
                     </div>
                 </div>
                 <div className={styles.RightContents}>
-                    {placement.result.length > 0 && Array.isArray(placement.result) && placement.result.filter(element=>element.bin === bin).length > 0  && (
-                        <div className={styles.manualBTNLayout}>
-                            <Button
-                                type="primary"
-                                onClick={onClickManualPlacement}
-                                className={styles.manualButton}
-                                disabled={isDisabled}
-                            >
-                                수동보정
-                            </Button>
-                        </div>
-                    )}
+                    {placement.result.length > 0 &&
+                        Array.isArray(placement.result) &&
+                        placement.result.filter(element => element.bin === bin).length > 0 && (
+                            <div className={styles.manualBTNLayout}>
+                                <Button
+                                    type="primary"
+                                    onClick={onClickManualPlacement}
+                                    className={styles.manualButton}
+                                    disabled={isDisabled}
+                                >
+                                    수동보정
+                                </Button>
+                            </div>
+                        )}
                     <div ref={led1_ref} className={styles.led1_dot_chart} />
                     <div ref={led2_ref} className={styles.led2_dot_chart} />
                     <div ref={led_ref} className={styles.led_dot_chart} />

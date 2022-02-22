@@ -14,7 +14,7 @@ const excelDefinition = {
         slot_name: '슬롯명',
         x: 'x',
         y: 'y',
-        string_restriction: 'string restriction',
+        // string_restriction: 'string restriction',
     },
     key_column: {
         product_code: '제품코드',
@@ -55,28 +55,31 @@ const CoordDataTable = () => {
             setLoading(false);
             let log = data_upload.log;
             let today = new Date();
-            log.push({timeStamp: today.toLocaleString(), log: result.message, errorList: result.errorList});
+            log.push({
+                timeStamp: today.toLocaleString(),
+                log: result.message,
+                errorList: result.errorList,
+            });
             dispatch(setDataUploadLog(log));
         }
-    }
+    };
 
-        return (
+    return (
+        <div>
+            <div className={styles.title}>Coordinates Data</div>
+            <input type="file" id="file" onChange={e => filePathset(e)} />
             <div>
-                <div className={styles.title}>Coordinates Data</div>
-                <input type="file" id="file" onChange={e => filePathset(e)} />
-                <div>
-                    <Button
-                        icon="upload"
-                        loading={loading}
-                        onClick={() => {
-                            requestToUpload(file);
-                        }}
-                    >
-                        Upload File
-                    </Button>
-                </div>
+                <Button
+                    icon="upload"
+                    loading={loading}
+                    onClick={() => {
+                        requestToUpload(file);
+                    }}
+                >
+                    Upload File
+                </Button>
             </div>
-        );
-    
+        </div>
+    );
 };
 export default CoordDataTable;

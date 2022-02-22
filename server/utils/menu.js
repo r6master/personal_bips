@@ -37,17 +37,6 @@ const menu = [
     ],
     level_2_menus: [
       {
-        feature_id: 6100,
-        parent_feature_id: 6000,
-        type: "MENU_L2",
-        feature_name: "Process",
-        is_sa_only: false,
-
-        html_object_id: null,
-        icon_name: null,
-        url: "/process/dataupload",
-      },
-      {
         feature_id: 7100,
         parent_feature_id: 7000,
         type: "MENU_L2",
@@ -81,62 +70,65 @@ const menu = [
         icon_name: null,
         url: "/api/logout",
       },
-    ],
-    level_3_menus: [
       {
-        feature_id: 6101,
-        parent_feature_id: 6100,
-        type: "MENU_L3",
-        feature_name: "DataUpload",
-        is_sa_only: false,
-
-        html_object_id: null,
-        icon_name: null,
-        url: "/process/dataupload",
-      },
-      {
-        feature_id: 6102,
-        parent_feature_id: 6100,
-        type: "MENU_L3",
-        feature_name: "OrderMaster",
-        is_sa_only: false,
-
-        html_object_id: null,
-        icon_name: null,
-        url: "/process/ordermaster",
-      },
-      {
-        feature_id: 6103,
-        parent_feature_id: 6100,
-        type: "MENU_L3",
-        feature_name: "Allocation",
-        is_sa_only: false,
-
-        html_object_id: null,
-        icon_name: null,
-        url: "/process/allocation",
-      },
-      {
-        feature_id: 6104,
-        parent_feature_id: 6100,
-        type: "MENU_L3",
-        feature_name: "Placement by Order",
-        is_sa_only: false,
-
-        html_object_id: null,
-        icon_name: null,
-        url: "/process/placement/order",
-      },{
-        feature_id: 6105,
-        parent_feature_id: 6100,
-        type: "MENU_L3",
-        feature_name: "Placement by Product",
+        feature_id: 6100,
+        parent_feature_id: 6000,
+        type: "MENU_L2",
+        feature_name: "Process",
         is_sa_only: false,
 
         html_object_id: null,
         icon_name: null,
         url: "/process/placement/product",
-      },{
+        // url: "/process/dataupload",
+      },
+    ],
+    level_3_menus: [
+      // {
+      //   feature_id: 6102,
+      //   parent_feature_id: 6100,
+      //   type: "MENU_L3",
+      //   feature_name: "OrderMaster",
+      //   is_sa_only: false,
+
+      //   html_object_id: null,
+      //   icon_name: null,
+      //   url: "/process/ordermaster",
+      // },
+      // {
+      //   feature_id: 6103,
+      //   parent_feature_id: 6100,
+      //   type: "MENU_L3",
+      //   feature_name: "Allocation",
+      //   is_sa_only: false,
+
+      //   html_object_id: null,
+      //   icon_name: null,
+      //   url: "/process/allocation",
+      // },
+      // {
+      //   feature_id: 6104,
+      //   parent_feature_id: 6100,
+      //   type: "MENU_L3",
+      //   feature_name: "Placement by Order",
+      //   is_sa_only: false,
+
+      //   html_object_id: null,
+      //   icon_name: null,
+      //   url: "/process/placement/order",
+      // },
+      {
+        feature_id: 6101,
+        parent_feature_id: 6100,
+        type: "MENU_L3",
+        feature_name: "LED Placement",
+        is_sa_only: false,
+
+        html_object_id: null,
+        icon_name: null,
+        url: "/process/placement/product",
+      },
+      {
         feature_id: 7101,
         parent_feature_id: 7100,
         type: "MENU_L3",
@@ -146,6 +138,28 @@ const menu = [
         html_object_id: null,
         icon_name: null,
         url: "/user/list",
+      },
+      {
+        feature_id: 6102,
+        parent_feature_id: 6100,
+        type: "MENU_L3",
+        feature_name: "Coordinates Upload",
+        is_sa_only: false,
+
+        html_object_id: null,
+        icon_name: null,
+        url: "/process/dataupload",
+      },
+      {
+        feature_id: 6103,
+        parent_feature_id: 6100,
+        type: "MENU_L3",
+        feature_name: "Coordinates Display",
+        is_sa_only: false,
+
+        html_object_id: null,
+        icon_name: null,
+        url: "/process/display",
       },
     ],
   },

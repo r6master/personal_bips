@@ -7,6 +7,7 @@ import orderMasterReducer from './order_master_reducer';
 import userListReducer from './user_list_reducer';
 import dataUploadReducer from './data_upload_reducer';
 import manualPlacementReducer from './manual_placement_reducer';
+import displayReducer from './display_reducer';
 
 // combine all the reducers into on rootReducer
 
@@ -22,7 +23,8 @@ const rootReducer = combineReducers({
     selected_module: selectedModuleReducer,
     allocation: allocationReducer,
     placement: placementReducer,
-    order_master: orderMasterReducer,
+    // order_master: orderMasterReducer,
+    display: displayReducer,
     user_list: userListReducer,
     data_upload: dataUploadReducer,
     manual_placement: manualPlacementReducer,

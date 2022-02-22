@@ -350,3 +350,49 @@ export const setManualPlacement = element => ({
     id: nextManualPlacementId++,
     payload: element,
 });
+
+export const fetchProductList = () => async dispatch => {
+    dispatch({
+        type: types.FETCH_PRODUCT_LIST_REQUEST,
+        payload: true,
+    });
+    try {
+        const request = await axios.get(`/api/products`);
+        const { data } = request;
+
+        dispatch({
+            type: types.FETCH_PRODUCT_LIST_SUCCESS,
+            payload: data,
+        });
+    } catch (err) {
+        dispatch({
+            type: types.FETCH_PRODUCT_LIST_FAIL,
+            payload: err,
+        });
+    }
+};
+
+export const resetProductList = () => ({
+    type: types.RESET_PRODUCT_LIST,
+});
+
+export const fetchCoordinates = product_code => async dispatch => {
+    dispatch({
+        type: types.FETCH_COORDINATES_REQUEST,
+        payload: true,
+    });
+    try {
+        const request = await axios.get(`/api/slots?product_code=${product_code}`);
+        const { data } = request;
+
+        dispatch({
+            type: types.FETCH_COORDINATES_SUCCESS,
+            payload: data,
+        });
+    } catch (err) {
+        dispatch({
+            type: types.FETCH_COORDINATES_FAIL,
+            payload: err,
+        });
+    }
+};

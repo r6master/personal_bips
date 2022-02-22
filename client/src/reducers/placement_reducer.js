@@ -26,18 +26,18 @@ import {
 } from '../actions/types';
 
 const INITIAL_STATE = {
-    order_master: [],
+    // order_master: [],
     selected_item: {},
     allocation_result: [],
     placement_result: [],
     placement_result_coord: [],
     led_placements: [],
     result: [],
-    bom: [],
-    is_order_master_fetching: null,
+    // bom: [],
+    // is_order_master_fetching: null,
     is_allocation_result_fetching: null,
     is_placement_result_fetching: null,
-    is_bom_fetching: null,
+    // is_bom_fetching: null,
     error_msg: null,
 };
 

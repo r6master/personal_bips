@@ -1,15 +1,31 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { useSelector } from 'react-redux';
-import styles from './Allocation.module.css';
 import { Table, Input, Button, Icon } from 'antd';
+import React, { useRef, useState, useEffect } from 'react';
 import Highlighter from 'react-highlight-words';
-import { getUnitKR } from '../../utils/getDataConvert';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCoordinates, fetchProductList } from '../../actions';
 
-const AllocationBinTable = () => {
-    const allocation = useSelector(state => state.allocation);
+function ProductListTable(props) {
+    const dispatch = useDispatch();
+    const displayData = useSelector(state => state.display);
     let searchInput = useRef(null);
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
+    const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+
+    useEffect(() => {
+        dispatch(fetchProductList());
+    }, [dispatch]);
+
+    const onSelectChange = selectedRowKeys => {
+        setSelectedRowKeys(selectedRowKeys);
+        dispatch(fetchCoordinates(selectedRowKeys[0]));
+    };
+
+    const rowSelection = {
+        type: 'radio',
+        selectedRowKeys,
+        onChange: onSelectChange,
+    };
 
     const getColumnSearchProps = dataIndex => ({
         filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => (
@@ -46,7 +62,9 @@ const AllocationBinTable = () => {
             <Icon type="search" style={{ color: filtered ? '#1890ff' : undefined }} />
         ),
         onFilter: (value, record) =>
-        record[dataIndex] !== null ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()) : '',
+            record[dataIndex] !== null
+                ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase())
+                : '',
         onFilterDropdownVisibleChange: visible => {
             if (visible) {
                 setTimeout(() => searchInput.select());
@@ -67,64 +85,19 @@ const AllocationBinTable = () => {
 
     const columns = [
         {
-            title: 'Bin 코드',
-            dataIndex: 'bin_code',
-            key: 'bin_code',
-            sorter: (a, b) => a.bin_code.localeCompare(b.bin_code),
-            ...getColumnSearchProps('bin_code'),
+            title: '생산품목코드',
+            dataIndex: 'product_code',
+            key: 'product_code',
+            sorter: (a, b) => a.product_code.localeCompare(b.product_code),
+            ...getColumnSearchProps('product_code'),
         },
         {
-            title: '수량',
-            dataIndex: 'quantity',
-            key: 'quantity',
-            sorter: (a, b) => a.quantity - b.quantity,
-            ...getColumnSearchProps('quantity'),
-            render: d => {
-                return getUnitKR(d);
-            },
+            title: 'Slots',
+            dataIndex: 'count',
+            key: 'count',
+            sorter: (a, b) => a.count.localeCompare(b.count),
+            ...getColumnSearchProps('count'),
         },
-        {
-            title: 'vendor',
-            dataIndex: 'vendor',
-            key: 'vendor',
-            sorter: (a, b) => a.vendor.localeCompare(b.vendor),
-            ...getColumnSearchProps('vendor'),
-        },
-        {
-            title: 'package',
-            dataIndex: 'package',
-            key: 'package',
-            sorter: (a, b) => a.package.localeCompare(b.package),
-            ...getColumnSearchProps('package'),
-        },
-        {
-            title: 'color',
-            dataIndex: 'color',
-            key: 'color',
-            sorter: (a, b) => a.color.localeCompare(b.color),
-            ...getColumnSearchProps('color'),
-        },
-        {
-            title: 'flux',
-            dataIndex: 'flux',
-            key: 'flux',
-            sorter: (a, b) => a.flux.localeCompare(b.flux),
-            ...getColumnSearchProps('flux'),
-        },
-        {
-            title: 'vf',
-            dataIndex: 'vf',
-            key: 'vf',
-            sorter: (a, b) => a.vf.localeCompare(b.vf),
-            ...getColumnSearchProps('vf'),
-        },
-        {
-            title: 'kitting_rule',
-            dataIndex: 'kitting_rule',
-            key: 'kitting_rule',
-            sorter: (a, b) => a.kitting_rule.localeCompare(b.kitting_rule),
-            ...getColumnSearchProps('kitting_rule'),
-        }
     ];
 
     const handleSearch = (selectedKeys, confirm, dataIndex) => {
@@ -138,23 +111,24 @@ const AllocationBinTable = () => {
         setSearchText('');
     };
 
-    useEffect(() => {
-        // returned function will be called on component unmount
-        return () => {};
-    }, []);
-
     return (
-        <div>
-            <div className={styles.title}>Bin 코드 합산수량</div>
+        <div
+            style={{
+                width: '500px',
+                // height: '500px',
+            }}
+        >
             <Table
-                tableLayout='undefined'
-                scroll={{ x: 1200 }}
+                tableLayout="undefined"
+                pagination={{ pageSize: 7 }}
+                // scroll={{ x: 1000 }}
+                rowKey={({ product_code }) => `${product_code}`}
+                rowSelection={rowSelection}
                 columns={columns}
-                rowKey='bin_code'
-                dataSource={allocation.bin}
+                dataSource={displayData.product_list}
             />
         </div>
     );
-};
+}
 
-export default AllocationBinTable;
+export default ProductListTable;

@@ -1,14 +1,36 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { useSelector } from 'react-redux';
-import styles from './Allocation.module.css';
-import { Table, Input, Button, Icon,} from 'antd';
+import React, { useState, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import styles from './PlacementByProduct.module.css';
+import { Table, Input, Button, Icon } from 'antd';
 import Highlighter from 'react-highlight-words';
+import axios from 'axios';
+import { setResultCoord } from '../../actions';
 
-const AllocationBomTable = () => {
-    const allocation = useSelector(state => state.allocation);
+const BinQuantityHistory = () => {
+    const dispatch = useDispatch();
+    const placement = useSelector(state => state.placement);
     let searchInput = useRef(null);
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
+
+    const rowSelection = {
+        type: 'radio',
+        onChange: async (selectedRowKeys, selectedRows) => {
+            selectedRowKeys.shift();
+
+            const request = await axios.get(
+                '/api/placement_detail?placement_id=' + selectedRows[0].id,
+            );
+            const { data } = request;
+            dispatch(
+                setResultCoord(
+                    data.sort((a, b) => {
+                        return a.quntity - b.quntity;
+                    }),
+                ),
+            );
+        },
+    };
 
     const getColumnSearchProps = dataIndex => ({
         filterDropdown: ({ setSelectedKeys, selectedKeys, confirm, clearFilters }) => (
@@ -45,14 +67,16 @@ const AllocationBomTable = () => {
             <Icon type="search" style={{ color: filtered ? '#1890ff' : undefined }} />
         ),
         onFilter: (value, record) =>
-        record[dataIndex] !== null ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase()) : '',
+            record[dataIndex] !== null
+                ? record[dataIndex].toString().toLowerCase().includes(value.toLowerCase())
+                : '',
         onFilterDropdownVisibleChange: visible => {
             if (visible) {
                 setTimeout(() => searchInput.select());
             }
         },
         render: text =>
-            searchedColumn === dataIndex && text !== null  ? (
+            searchedColumn === dataIndex && text !== null ? (
                 <Highlighter
                     highlightStyle={{ backgroundColor: '#ffc069', padding: 0 }}
                     searchWords={[searchText]}
@@ -66,47 +90,12 @@ const AllocationBomTable = () => {
 
     const columns = [
         {
-            title: '생산품목코드',
-            dataIndex: 'product_code',
-            key: 'product_code',
-            sorter: (a, b) => a.product_code.localeCompare(b.product_code),
-            ...getColumnSearchProps('product_code'),
+            title: 'Bin 별 수량',
+            dataIndex: 'bin_list',
+            key: 'bin_list',
+            width: '150px',
+            align: 'center',
         },
-        {
-            title: '생산품목명',
-            dataIndex: 'product_name',
-            key: 'product_name',
-            sorter: (a, b) => a.product_name.localeCompare(b.product_name),
-            ...getColumnSearchProps('product_name'),
-        },
-        {
-            title: '소모품목명',
-            dataIndex: 'part_name',
-            key: 'part_name',
-            sorter: (a, b) => a.part_name.localeCompare(b.part_name),
-            ...getColumnSearchProps('part_name'),
-        },
-        {
-            title: 'LED1',
-            dataIndex: 'led',
-            key: 'led',
-            sorter: (a, b) => a.led.localeCompare(b.led),
-            ...getColumnSearchProps('led'),
-        },
-        {
-            title: '생산공정',
-            dataIndex: 'process',
-            key: 'process',
-            sorter: (a, b) => a.process.localeCompare(b.process),
-            ...getColumnSearchProps('process'),
-        },
-        {
-            title: 'BOM 버전',
-            dataIndex: 'version',
-            key: 'version',
-            sorter: (a, b) => a.version.localeCompare(b.version),
-            ...getColumnSearchProps('version'),
-        }
     ];
 
     const handleSearch = (selectedKeys, confirm, dataIndex) => {
@@ -120,25 +109,25 @@ const AllocationBomTable = () => {
         setSearchText('');
     };
 
-    useEffect(() => {
-        // returned function will be called on component unmount
-        return () => {};
-    }, []);
-
     return (
-        <div>
-            <div className={styles.title}>BOM</div>
+        <div
+            style={{
+                width: '400px',
+                height: '300px',
+            }}
+        >
+            <div className={styles.TopLayout}>
+                <div className={styles.title}>Bin별 수량</div>
+            </div>
+
             <Table
-            tableLayout='undefined'
-                scroll={{ x: 1500 }}
+                rowSelection={rowSelection}
                 columns={columns}
-                rowKey={({ product_code, part_code }) =>
-                    `${product_code}||${part_code}`
-                }
-                dataSource={allocation.bom}
+                rowKey="bin_list"
+                dataSource={placement.placement_result}
             />
         </div>
     );
 };
 
-export default AllocationBomTable;
+export default BinQuantityHistory;
