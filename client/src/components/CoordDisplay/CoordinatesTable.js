@@ -1,13 +1,18 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Table, Input, Button, Icon } from 'antd';
+import { resetCoordinates, fetchCoordinates, resetSelectedProduct } from '../../actions';
 
 function CoordinatesTable(props) {
+    const dispatch = useDispatch();
     const displayData = useSelector(state => state.display);
+    const product = useSelector(state => state.product);
 
     useEffect(() => {
-        console.log('data', displayData);
-    }, [displayData]);
+        if (product.selected_product) {
+            dispatch(fetchCoordinates(product.selected_product));
+        }
+    }, [product.selected_product]);
 
     const columns = [
         {
@@ -39,7 +44,11 @@ function CoordinatesTable(props) {
                 width: '800px',
             }}
         >
-            <Table columns={columns} dataSource={displayData.coordinates} />
+            <Table
+                columns={columns}
+                dataSource={product.selected_product ? displayData.coordinates : null}
+                rowKey={({ slot_name }) => `${slot_name}`}
+            />
         </div>
     );
 }

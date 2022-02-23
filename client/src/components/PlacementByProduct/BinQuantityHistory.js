@@ -4,14 +4,20 @@ import styles from './PlacementByProduct.module.css';
 import { Table, Input, Button, Icon } from 'antd';
 import Highlighter from 'react-highlight-words';
 import axios from 'axios';
-import { setResultCoord } from '../../actions';
+import { fetchPlacementResultData, setResultCoord } from '../../actions';
+import { useEffect } from 'react';
 
 const BinQuantityHistory = () => {
     const dispatch = useDispatch();
     const placement = useSelector(state => state.placement);
+    const product = useSelector(state => state.product);
     let searchInput = useRef(null);
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
+
+    useEffect(() => {
+        dispatch(fetchPlacementResultData(product.selected_product));
+    }, [product.selected_product]);
 
     const rowSelection = {
         type: 'radio',
@@ -124,7 +130,7 @@ const BinQuantityHistory = () => {
                 rowSelection={rowSelection}
                 columns={columns}
                 rowKey="bin_list"
-                dataSource={placement.placement_result}
+                dataSource={product.selected_product ? placement.placement_result : null}
             />
         </div>
     );

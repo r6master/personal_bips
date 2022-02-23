@@ -2,23 +2,52 @@ import { Table, Input, Button, Icon } from 'antd';
 import React, { useRef, useState, useEffect } from 'react';
 import Highlighter from 'react-highlight-words';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchCoordinates, fetchProductList } from '../../actions';
+import { useHistory } from 'react-router-dom';
+import {
+    // fetchCoordinates,
+    // fetchPlacementResultData,
+    resetCoordinates,
+    resetSelectedProduct,
+    fetchProductList,
+    selectProduct,
+    resetPlacementResultData,
+    fetchPlacementResultData,
+    setLEDPlacements,
+} from '../../actions';
 
 function ProductListTable(props) {
     const dispatch = useDispatch();
-    const displayData = useSelector(state => state.display);
+    const productData = useSelector(state => state.product);
     let searchInput = useRef(null);
+    let history = useHistory();
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
     const [selectedRowKeys, setSelectedRowKeys] = useState([]);
 
     useEffect(() => {
         dispatch(fetchProductList());
+
+        return () => {
+            dispatch(resetCoordinates());
+            dispatch(resetSelectedProduct());
+            dispatch(resetPlacementResultData());
+        };
     }, [dispatch]);
 
     const onSelectChange = selectedRowKeys => {
         setSelectedRowKeys(selectedRowKeys);
-        dispatch(fetchCoordinates(selectedRowKeys[0]));
+        dispatch(selectProduct(selectedRowKeys[0]));
+        initLEDPlacement(selectedRowKeys[0]);
+    };
+
+    const initLEDPlacement = productCode => {
+        dispatch(fetchPlacementResultData(productCode));
+        let result = [];
+        let obj = {};
+        obj['bin'] = '0';
+        obj['bin_coords'] = 'null';
+        result.push(obj);
+        dispatch(setLEDPlacements(result));
     };
 
     const rowSelection = {
@@ -120,12 +149,12 @@ function ProductListTable(props) {
         >
             <Table
                 tableLayout="undefined"
-                pagination={{ pageSize: 7 }}
+                pagination={{ pageSize: 6 }}
                 // scroll={{ x: 1000 }}
                 rowKey={({ product_code }) => `${product_code}`}
                 rowSelection={rowSelection}
                 columns={columns}
-                dataSource={displayData.product_list}
+                dataSource={productData.product_list}
             />
         </div>
     );

@@ -1,18 +1,20 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './PlacementByProduct.module.css';
 import PlacementByProductBom from './PlacementByProductBom';
 import BinQuantityHistory from './BinQuantityHistory';
 import LEDPlacementByProduct from './LEDPlacementByProduct';
-import {
-    fetchPlacementBom,
-    resetPlacementResultData,
-    resetLEDPlacements,
-    resetSelectedItem,
-    resetResult,
-    resetResultCoord,
-    resetPlacementBom,
-} from '../../actions';
+// import {
+//     fetchPlacementBom,
+//     resetPlacementResultData,
+//     resetLEDPlacements,
+//     resetSelectedItem,
+//     resetResult,
+//     resetResultCoord,
+//     resetPlacementBom,
+//     resetProductList,
+//     resetSelectedProduct,
+// } from '../../actions';
 import PlacementByProductResultView from './ResultHistory';
 import ProductListTable from '../Common/ProductListTable';
 import { Tabs } from 'antd';
@@ -24,21 +26,23 @@ const PlacementByProduct = () => {
     const dispatch = useDispatch();
     const placement = useSelector(state => state.placement);
 
-    useEffect(() => {
-        dispatch(fetchPlacementBom());
-        return () => {
-            // dispatch(resetPlacementBom());
-            dispatch(resetPlacementResultData());
-            dispatch(resetLEDPlacements());
-            dispatch(resetSelectedItem());
-            dispatch(resetResult());
-            dispatch(resetResultCoord());
-        };
-    }, [dispatch]);
+    // useEffect(() => {
+    //     // dispatch(fetchPlacementBom());
+    //     return () => {
+    //         // dispatch(resetProductList());
+    //         // dispatch(resetPlacementResultData());
+    //         // dispatch(resetLEDPlacements());
+    //         // dispatch(resetSelectedItem());
+    //         // dispatch(resetResult());
+    //         // dispatch(resetResultCoord());
+    //     };
+    // }, [dispatch]);
 
-    useEffect(() => {
-        console.log(placement.placement_result_coord);
-    }, [placement]);
+    // useEffect(() => {
+    //     return () => {
+    //         dispatch(resetSelectedProduct());
+    //     };
+    // }, [dispatch]);
 
     return (
         <div className={styles.MainLayout}>
@@ -56,7 +60,7 @@ const PlacementByProduct = () => {
                     <PlacementHistory data={placement.placement_result_coord} />
                 </TabPane>
                 <TabPane tab="Placement" key="2">
-                    <span>sdasd</span>
+                    <LEDPlacementByProduct />
                 </TabPane>
             </Tabs>
             {/* {placement.led_placements.map(item => {

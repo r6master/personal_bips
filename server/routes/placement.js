@@ -99,7 +99,6 @@ module.exports = (app) => {
         bin2_count,
         bin_coords,
       } = req.body;
-
       let coordsParam = "";
 
       if (bin_coords === "null") {
@@ -111,6 +110,7 @@ module.exports = (app) => {
           coordsParam += element.slot_name + ":";
           coordsParam += element.x + ":";
           coordsParam += element.y + ":";
+          coordsParam += ";";
         });
       } else {
         coordsParam = bin_coords;

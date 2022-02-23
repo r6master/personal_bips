@@ -1,12 +1,12 @@
 import {
-    FETCH_PLACEMENT_ORDER_MASTER_REQUEST,
-    FETCH_PLACEMENT_ORDER_MASTER_SUCCESS,
-    FETCH_PLACEMENT_ORDER_MASTER_FAIL,
-    RESET_PLACEMENT_ORDER_MASTER,
-    FETCH_PLACEMENT_ALLOCATION_RESULT_REQUEST,
-    FETCH_PLACEMENT_ALLOCATION_RESULT_SUCCESS,
-    FETCH_PLACEMENT_ALLOCATION_RESULT_FAIL,
-    RESET_PLACEMENT_ALLOCATION_RESULT,
+    // FETCH_PLACEMENT_ORDER_MASTER_REQUEST,
+    // FETCH_PLACEMENT_ORDER_MASTER_SUCCESS,
+    // FETCH_PLACEMENT_ORDER_MASTER_FAIL,
+    // RESET_PLACEMENT_ORDER_MASTER,
+    // FETCH_PLACEMENT_ALLOCATION_RESULT_REQUEST,
+    // FETCH_PLACEMENT_ALLOCATION_RESULT_SUCCESS,
+    // FETCH_PLACEMENT_ALLOCATION_RESULT_FAIL,
+    // RESET_PLACEMENT_ALLOCATION_RESULT,
     FETCH_PLACEMENT_RESULT_REQUEST,
     FETCH_PLACEMENT_RESULT_SUCCESS,
     FETCH_PLACEMENT_RESULT_FAIL,
@@ -27,8 +27,9 @@ import {
 
 const INITIAL_STATE = {
     // order_master: [],
-    selected_item: {},
-    allocation_result: [],
+    selected_item: null,
+    // selected_item: {},
+    // allocation_result: [],
     placement_result: [],
     placement_result_coord: [],
     led_placements: [],
@@ -43,52 +44,52 @@ const INITIAL_STATE = {
 
 const placementReducer = (state = INITIAL_STATE, { type, payload }) => {
     switch (type) {
-        case FETCH_PLACEMENT_ORDER_MASTER_REQUEST:
-            return {
-                ...state,
-                is_order_master_fetching: payload,
-            };
-        case FETCH_PLACEMENT_ORDER_MASTER_SUCCESS:
-            return {
-                ...state,
-                order_master: payload,
-                is_order_master_fetching: false,
-                error_msg: null,
-            };
-        case FETCH_PLACEMENT_ORDER_MASTER_FAIL:
-            return {
-                ...state,
-                is_order_master_fetching: payload,
-                error_msg: payload,
-            };
-        case RESET_PLACEMENT_ORDER_MASTER:
-            return {
-                ...state,
-                order_master: [],
-            };
-        case FETCH_PLACEMENT_ALLOCATION_RESULT_REQUEST:
-            return {
-                ...state,
-                is_allocation_result_fetching: payload,
-            };
-        case FETCH_PLACEMENT_ALLOCATION_RESULT_SUCCESS:
-            return {
-                ...state,
-                allocation_result: payload,
-                is_allocation_result_fetching: false,
-                error_msg: null,
-            };
-        case FETCH_PLACEMENT_ALLOCATION_RESULT_FAIL:
-            return {
-                ...state,
-                is_allocation_result_fetching: payload,
-                error_msg: payload,
-            };
-        case RESET_PLACEMENT_ALLOCATION_RESULT:
-            return {
-                ...state,
-                allocation_result: [],
-            };
+        // case FETCH_PLACEMENT_ORDER_MASTER_REQUEST:
+        //     return {
+        //         ...state,
+        //         is_order_master_fetching: payload,
+        //     };
+        // case FETCH_PLACEMENT_ORDER_MASTER_SUCCESS:
+        //     return {
+        //         ...state,
+        //         order_master: payload,
+        //         is_order_master_fetching: false,
+        //         error_msg: null,
+        //     };
+        // case FETCH_PLACEMENT_ORDER_MASTER_FAIL:
+        //     return {
+        //         ...state,
+        //         is_order_master_fetching: payload,
+        //         error_msg: payload,
+        //     };
+        // case RESET_PLACEMENT_ORDER_MASTER:
+        //     return {
+        //         ...state,
+        //         order_master: [],
+        //     };
+        // case FETCH_PLACEMENT_ALLOCATION_RESULT_REQUEST:
+        //     return {
+        //         ...state,
+        //         is_allocation_result_fetching: payload,
+        //     };
+        // case FETCH_PLACEMENT_ALLOCATION_RESULT_SUCCESS:
+        //     return {
+        //         ...state,
+        //         allocation_result: payload,
+        //         is_allocation_result_fetching: false,
+        //         error_msg: null,
+        //     };
+        // case FETCH_PLACEMENT_ALLOCATION_RESULT_FAIL:
+        //     return {
+        //         ...state,
+        //         is_allocation_result_fetching: payload,
+        //         error_msg: payload,
+        //     };
+        // case RESET_PLACEMENT_ALLOCATION_RESULT:
+        //     return {
+        //         ...state,
+        //         allocation_result: [],
+        //     };
         case FETCH_PLACEMENT_RESULT_REQUEST:
             return {
                 ...state,
