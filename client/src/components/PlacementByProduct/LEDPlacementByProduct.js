@@ -24,6 +24,7 @@ const { Option } = Select;
 const LEDPlacementByProduct = () => {
     const dispatch = useDispatch();
     const placement = useSelector(state => state.placement);
+    const product = useSelector(state => state.product);
     const manual_placement = useSelector(state => state.manual_placement);
 
     const [loading, setLoading] = useState(false);
@@ -294,19 +295,21 @@ const LEDPlacementByProduct = () => {
 
     const onClickPlacement = async () => {
         try {
-            if (placement.selected_item === {}) {
+            if (product.selected_product === '') {
                 notification.error({
-                    message: 'Please select an bom',
+                    message: 'Please select a product',
                 });
                 return;
             }
 
             setLoading(true);
             let result = placement.led_placements;
+            console.log('Result', result);
             result.map(async element => {
+                console.log('Element', element);
                 if (element.bin === bin) {
                     element['algorithm'] = algorithmValue;
-                    element['product_code'] = placement.selected_item.product_code;
+                    element['product_code'] = product.selected_product;
                     element['radius'] = radiusValue;
 
                     if (parentBin !== null) {
@@ -336,20 +339,29 @@ const LEDPlacementByProduct = () => {
                         else if (i === 1) element['bin2'] = bin2Value;
                     }
 
-                    const request = await axios.get(
-                        '/api/placement_execution?product_code=' +
-                            element['product_code'] +
-                            '&algorithm=' +
-                            element['algorithm'] +
-                            '&bin1_count=' +
-                            element['bin1'] +
-                            '&bin2_count=' +
-                            element['bin2'] +
-                            '&bin_coords=' +
-                            element['bin_coords'] +
-                            '&radius=' +
-                            element['radius'],
-                    );
+                    const request = await axios.put('/api/placement_execution', {
+                        product_code: element['product_code'],
+                        algorithm: element['algorithm'],
+                        bin1_count: element['bin1'],
+                        bin2_count: element['bin2'],
+                        bin_coords: element['bin_coords'],
+                        radius: element['radius'],
+                        radius: 24,
+                    });
+                    // const request = await axios.put(
+                    //     '/api/placement_execution?product_code=' +
+                    //         element['product_code'] +
+                    //         '&algorithm=' +
+                    //         element['algorithm'] +
+                    //         '&bin1_count=' +
+                    //         element['bin1'] +
+                    //         '&bin2_count=' +
+                    //         element['bin2'] +
+                    //         '&bin_coords=' +
+                    //         element['bin_coords'] +
+                    //         '&radius=' +
+                    //         element['radius'],
+                    // );
                     const { data } = request;
 
                     if (data.message === 'success') {
@@ -449,7 +461,7 @@ const LEDPlacementByProduct = () => {
                 }
             });
             dispatch(setLEDPlacements(result));
-            setIsBinSelectDisabled(true)
+            setIsBinSelectDisabled(true);
         } catch (e) {
             notification.error({
                 message: e,
@@ -568,7 +580,7 @@ const LEDPlacementByProduct = () => {
     };
 
     const onClickResult = async () => {
-        if (placement.selected_item === {} || placement.led_placements.length === 0) return;
+        if (product.selected_product === '' || placement.led_placements.length === 0) return;
 
         const children = [];
         let coordOutput = [];
@@ -588,8 +600,8 @@ const LEDPlacementByProduct = () => {
         });
 
         const request = await axios.post('/api/placement', {
-            order_number: null,
-            product_code: placement.selected_item.product_code,
+            // order_number: null,
+            product_code: product.selected_product,
             placement: coordOutput,
         });
 
@@ -600,7 +612,7 @@ const LEDPlacementByProduct = () => {
                 title: '최종결과',
                 content: <div>{children}</div>,
                 onOk() {
-                    dispatch(fetchPlacementBom());
+                    // dispatch(fetchPlacementBom());
                     dispatch(resetPlacementResultData());
                     dispatch(resetLEDPlacements());
                     dispatch(resetSelectedItem());
@@ -769,18 +781,20 @@ const LEDPlacementByProduct = () => {
                     </div>
                 </div>
                 <div className={styles.RightContents}>
-                    {placement.result.length > 0 && Array.isArray(placement.result) && placement.result.filter(element=>element.bin === bin).length > 0  && (
-                        <div className={styles.manualBTNLayout}>
-                            <Button
-                                type="primary"
-                                onClick={onClickManualPlacement}
-                                className={styles.manualButton}
-                                disabled={isDisabled}
-                            >
-                                수동보정
-                            </Button>
-                        </div>
-                    )}
+                    {placement.result.length > 0 &&
+                        Array.isArray(placement.result) &&
+                        placement.result.filter(element => element.bin === bin).length > 0 && (
+                            <div className={styles.manualBTNLayout}>
+                                <Button
+                                    type="primary"
+                                    onClick={onClickManualPlacement}
+                                    className={styles.manualButton}
+                                    disabled={isDisabled}
+                                >
+                                    수동보정
+                                </Button>
+                            </div>
+                        )}
                     <div ref={led1_ref} className={styles.led1_dot_chart} />
                     <div ref={led2_ref} className={styles.led2_dot_chart} />
                     <div ref={led_ref} className={styles.led_dot_chart} />
@@ -795,6 +809,13 @@ const LEDPlacementByProduct = () => {
                     onApply={applyManualPlacement}
                 />
             )}
+            <button
+                onClick={() => {
+                    console.log(product.selected_product);
+                }}
+            >
+                Click
+            </button>
         </div>
     );
 };

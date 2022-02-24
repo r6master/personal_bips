@@ -1,9 +1,9 @@
-import {
-    FETCH_ORDER_MASTER_REQUEST,
-    FETCH_ORDER_MASTER_SUCCESS,
-    FETCH_ORDER_MASTER_FAIL,
-    RESET_ORDER_MASTER,
-} from '../actions/types';
+// import {
+//     FETCH_ORDER_MASTER_REQUEST,
+//     FETCH_ORDER_MASTER_SUCCESS,
+//     FETCH_ORDER_MASTER_FAIL,
+//     RESET_ORDER_MASTER,
+// } from '../actions/types';
 
 const INITIAL_STATE = {
     order_master: [],
@@ -41,4 +41,4 @@ const placementReducer = (state = INITIAL_STATE, { type, payload }) => {
     }
 };
 
-export default placementReducer;
+// export default placementReducer;

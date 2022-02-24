@@ -4,7 +4,7 @@ import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
 
-const PlacementByProductResultView = props => {
+const ResultHistory = props => {
     const [resultResult, setResultResult] = useState([]);
     const inputEl = useRef([]);
     const resultRef = useRef(null);
@@ -23,11 +23,17 @@ const PlacementByProductResultView = props => {
 
         //led
         led_xScale = scaleLinear()
-            .domain([parseInt(xMin(props.data[props.data.length -1].coord)), parseInt(xMax(props.data[props.data.length -1].coord))]) // input
+            .domain([
+                parseInt(xMin(props.data[props.data.length - 1].coord)),
+                parseInt(xMax(props.data[props.data.length - 1].coord)),
+            ]) // input
             .range([0, width]); // output
 
         led_yScale = scaleLinear()
-            .domain([yMin(props.data[props.data.length -1].coord), yMax(props.data[props.data.length -1].coord)]) // input
+            .domain([
+                yMin(props.data[props.data.length - 1].coord),
+                yMax(props.data[props.data.length - 1].coord),
+            ]) // input
             .range([0, height]); // output
 
         led_result_svg = select(resultRef.current)
@@ -74,13 +80,13 @@ const PlacementByProductResultView = props => {
                 .attr('opacity', 0)
                 .call(d3.axisRight(led_yScale));
 
-            drawChart(led_svg, props.data[i],i);
+            drawChart(led_svg, props.data[i], i);
             resultStr.push(
                 <div className={styles.resultViewResult}>
                     <br />
                     {'[' + props.data[i].quntity + ']   ' + props.data[i].slot}
-                </div>
-            )
+                </div>,
+            );
         }
         setResultResult(resultStr);
         return () => {};
@@ -122,7 +128,7 @@ const PlacementByProductResultView = props => {
         );
     };
 
-    const drawChart = (led_svg, coords1,count) => {
+    const drawChart = (led_svg, coords1, count) => {
         let color = ['FF0000', '2F9D27', '5F00FF', '998A00', '00D8FF', 'ffffff'];
         let randomColor = Math.round(Math.random() * 0xffffff).toString(16);
 
@@ -173,11 +179,9 @@ const PlacementByProductResultView = props => {
                     );
                 })}
             </div>
-            <div className={styles.resultViewResultFrame}>
-                {resultResult}
-            </div>
+            <div className={styles.resultViewResultFrame}>{resultResult}</div>
         </div>
     );
 };
 
-export default PlacementByProductResultView;
+export default ResultHistory;
