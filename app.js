@@ -65,10 +65,14 @@ app.use(
 require('./server/routes/auth')(app);
 require('./server/routes/email_verification')(app);
 require('./server/routes/files')(app);
-require('./server/routes/test')(app);
+require('./server/routes/user')(app);
 require('./server/routes/profile')(app);
 require('./server/routes/reset_password')(app);
 require('./server/routes/update_password')(app);
+require('./server/routes/data_upload')(app);
+require('./server/routes/order_master')(app);
+require('./server/routes/allocation')(app);
+require('./server/routes/placement')(app);
 
 app.use((err, _req, res, _next) => {
     // If error code was not provided, default to status code 500

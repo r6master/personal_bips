@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Button, Form, Input, Typography, notification } from 'antd';
 import styles from './SignupForm.module.css';
@@ -146,16 +145,6 @@ class SignupForm extends Component {
                 <Form onSubmit={this.handleFormSubmit}>
                     <div>
                         {this.renderInputFields()}
-                        <div>
-                            <Typography>
-                                By signing up, I accept the{' '}
-                                <Link to="/policy">
-                                    Intellian Cloud Terms of Service and acknowledge the Privacy
-                                    Policy
-                                </Link>
-                                .
-                            </Typography>
-                        </div>
                         <Form.Item>
                             <Button
                                 className={styles.SignupButton}

@@ -39,7 +39,7 @@ class SubMenu extends Component {
                 collapsed={this.props.collapsed}
                 collapsedWidth={0}
                 trigger={null}
-                width={170}
+                width={190}
             >
                 <Menu className={styles.SubMenuItem} selectedKeys={[this.state.selectedMenu]}>
                     {this.props.level2Menus.map(({ feature_id, feature_name, url }) => {

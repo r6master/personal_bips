@@ -16,14 +16,19 @@ class LoginForm extends Component {
             emailError: null,
             passwordError: null,
             isSuspendedModalVisible: false,
+            isNotAuthModalVisible: false,
             isVerificationModalVisible: false,
+            isErrorModalVisible: false,
+            errorMessage: '',
             isSubmitting: false,
             unVerifiedEmail: null,
         };
         this.handleFormSubmit = this.handleFormSubmit.bind(this);
         this.handleSuspendedModalClose = this.handleSuspendedModalClose.bind(this);
+        this.handleNotAuthModalClose = this.handleNotAuthModalClose.bind(this);
         this.handleNoModuleModalClose = this.handleNoModuleModalClose.bind(this);
         this.handleVerificationModalClose = this.handleVerificationModalClose.bind(this);
+        this.handleErrorModalClose = this.handleErrorModalClose.bind(this);
         this.resetFieldError = this.resetFieldError.bind(this);
     }
 
@@ -56,9 +61,14 @@ class LoginForm extends Component {
                             isSubmitting: false,
                             unVerifiedEmail: email,
                         });
-                    } else if (message === 'Your account has been suspended') {
+                    } else if (message === 'Your account is suspended') {
                         this.setState({
                             isSuspendedModalVisible: true,
+                            isSubmitting: false,
+                        });
+                    } else if (message === 'Your account is not activated') {
+                        this.setState({
+                            isNotAuthModalVisible: true,
                             isSubmitting: false,
                         });
                     } else if (
@@ -66,6 +76,12 @@ class LoginForm extends Component {
                     ) {
                         this.setState({
                             isNoModuleModalVisible: true,
+                            isSubmitting: false,
+                        });
+                    } else if( message !== undefined) {
+                        this.setState({
+                            isErrorModalVisible: true,
+                            errorMessage: message,
                             isSubmitting: false,
                         });
                     } else {
@@ -92,9 +108,18 @@ class LoginForm extends Component {
         this.setState({ isSuspendedModalVisible: false });
     }
 
+    handleNotAuthModalClose() {
+        this.setState({ isNotAuthModalVisible: false });
+    }
+
     handleNoModuleModalClose() {
         this.setState({ isNoModuleModalVisible: false });
     }
+
+    handleErrorModalClose() {
+        this.setState({ isErrorModalVisible: false });
+    }
+    
 
     resetFieldError(e) {
         this.setState({ [`${e.target.name}Error`]: null });
@@ -154,15 +179,27 @@ class LoginForm extends Component {
                     onCancel={this.handleSuspendedModalClose}
                     okButtonProps={{ icon: 'check' }}
                     okText="Ok"
-                    cancelText="Close"
-                    cancelButtonProps={{ icon: 'close' }}
                     visible={this.state.isSuspendedModalVisible}
                 >
                     <Typography>
-                        Your access to zinnoHUB has been denied because your administrator has
+                        Your access to BIPS has been denied because administrator has
                         suspended your account. Please contact the system administrator.
                     </Typography>
                 </Modal>
+                <Modal
+                    title="Account Not Authenticated"
+                    onOk={this.handleNotAuthModalClose}
+                    onCancel={this.handleNotAuthModalClose}
+                    okButtonProps={{ icon: 'check' }}
+                    okText="Ok"
+                    visible={this.state.isNotAuthModalVisible}
+                >
+                    <Typography>
+                        Your access to BIPS has been denied because administrator has
+                        not activate your account. Please contact the system administrator.
+                    </Typography>
+                </Modal>
+
                 <Modal
                     title="Permission Denied"
                     onOk={this.handleNoModuleModalClose}
@@ -174,10 +211,26 @@ class LoginForm extends Component {
                     visible={this.state.isNoModuleModalVisible}
                 >
                     <Typography>
-                        You do not have permission to access zinnoHUB. Please contact the system
+                        You do not have permission to access BIPS. Please contact the system
                         administrator.
                     </Typography>
                 </Modal>
+
+                <Modal
+                    title="Error"
+                    onOk={this.handleErrorModalClose}
+                    onCancel={this.handleErrorModalClose}
+                    okButtonProps={{ icon: 'check' }}
+                    okText="Ok"
+                    cancelText="Close"
+                    cancelButtonProps={{ icon: 'close' }}
+                    visible={this.state.isErrorModalVisible}
+                >
+                    <Typography>
+                        {this.state.errorMessage}
+                    </Typography>
+                </Modal>
+
                 <Modal
                     title="Reset Password"
                     onOk={this.handleResetPasswordModalOk}

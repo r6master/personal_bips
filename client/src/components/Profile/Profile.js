@@ -183,7 +183,7 @@ class Profile extends Component {
     }
 
     render() {
-        const { getFieldDecorator, isFieldsTouched } = this.props.form;
+        const { getFieldDecorator } = this.props.form;
         const { first_name, last_name, email, title, telephone } =
             this.props.current_user.data;
 
@@ -218,11 +218,7 @@ class Profile extends Component {
                             <Input
                                 autoComplete="off"
                                 className={styles.Input}
-                                disabled={
-                                    this.props.buttons.find(({ feature_id }) => feature_id === 8101)
-                                        ? false
-                                        : true
-                                }
+                                disabled={false}
                             />,
                         )}{' '}
                     </Form.Item>{' '}
@@ -240,11 +236,7 @@ class Profile extends Component {
                             <Input
                                 autoComplete="off"
                                 className={styles.Input}
-                                disabled={
-                                    this.props.buttons.find(({ feature_id }) => feature_id === 8101)
-                                        ? false
-                                        : true
-                                }
+                                disabled={false}
                             />,
                         )}{' '}
                     </Form.Item>{' '}
@@ -256,11 +248,7 @@ class Profile extends Component {
                             <Input
                                 autoComplete="off"
                                 className={styles.Input}
-                                disabled={
-                                    this.props.buttons.find(({ feature_id }) => feature_id === 8101)
-                                        ? false
-                                        : true
-                                }
+                                disabled={false}
                             />,
                         )}{' '}
                     </Form.Item>{' '}
@@ -272,21 +260,12 @@ class Profile extends Component {
                             <Input
                                 autoComplete="off"
                                 className={styles.Input}
-                                disabled={
-                                    this.props.buttons.find(({ feature_id }) => feature_id === 8101)
-                                        ? false
-                                        : true
-                                }
+                                disabled={false}
                             />,
                         )}{' '}
                     </Form.Item>{' '}
                     <Button
-                        disabled={
-                            this.props.buttons.find(({ feature_id }) => feature_id === 8101) &&
-                            (isFieldsTouched() || this.state.isAvatarChanged)
-                                ? false
-                                : true
-                        }
+                        disabled={false}
                         htmlType="submit"
                         icon="save"
                         type="primary"
@@ -295,11 +274,7 @@ class Profile extends Component {
                     </Button>{' '}
                     <Button
                         className={styles.Button}
-                        disabled={
-                            this.props.buttons.find(({ feature_id }) => feature_id === 8103)
-                                ? false
-                                : true
-                        }
+                        disabled={false}
                         icon="lock"
                         onClick={this.handleUpdatePasswordModalOpen}
                     >
@@ -308,11 +283,7 @@ class Profile extends Component {
                     <Button
                         ghost
                         className={styles.Button}
-                        disabled={
-                            this.props.buttons.find(({ feature_id }) => feature_id === 8102)
-                                ? false
-                                : true
-                        }
+                        disabled={false}
                         icon="delete"
                         type="danger"
                         onClick={this.handleDeleteModalOpen}

@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const query = require('../query');
+const config = require('../../config/keys');
 const logger = require('../utils/logger')('update_password.js');
 const { isLoggedIn } = require('./middleware');
 

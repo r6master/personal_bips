@@ -36,13 +36,17 @@ class Sidebar extends Component {
         let selectedMenu;
         let selectedMenuId;
         const { pathname } = this.props.location;
+        if (pathname.includes('/process/')) {
+            selectedMenu = 'Process';
+            selectedMenuId = 6000;
+        }
+        if (pathname.includes('/user/')) {
+            selectedMenu = 'Setting';
+            selectedMenuId = 7000;
+        }
         if (pathname.includes('/profile/')) {
             selectedMenu = 'Personal';
             selectedMenuId = 8000;
-        }
-        if (pathname.includes('/test/')) {
-            selectedMenu = 'TestMenu';
-            selectedMenuId = 6000;
         }
         this.setState({ selectedMenu, selectedMenuId });
         this.props.selectModule(selectedMenu, selectedMenuId);
@@ -65,14 +69,23 @@ class Sidebar extends Component {
 
     renderMenu() {
         const filterMainMenus = arg =>
-            arg.flatMap(feature =>
-                this.props.level1Menus.filter(({ feature_name }) => feature_name === feature),
-            );
+            arg.flatMap(feature => {
+                if (!this.props.current_user.data.is_system_admin) {
+                    return this.props.level1Menus.filter(
+                        ({ feature_name }) =>
+                            feature_name === feature && feature_name !== 'Setting',
+                    );
+                } else {
+                }
+                return this.props.level1Menus.filter(
+                    ({ feature_name }) => feature_name === feature,
+                );
+            });
         const getLevel2Menus = feature_id =>
             this.props.level2Menus.filter(
                 ({ parent_feature_id }) => parent_feature_id === feature_id,
             );
-        const topMenu = filterMainMenus(['TestMenu']);
+        const topMenu = filterMainMenus(['Process']);
         const bottomMenu = filterMainMenus(['Setting', 'Notification', 'My']);
         return (
             <div className={styles.BasicMenu}>

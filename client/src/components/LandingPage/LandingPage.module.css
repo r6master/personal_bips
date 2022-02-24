@@ -37,3 +37,20 @@
     color: #1890ff;
     font-weight: bold;
 }
+.Version {
+    position:absolute;
+    color: #BDBDBD;
+    left: 20px;
+    bottom: 20px;
+    font-weight: normal;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.Copyright {
+    position:absolute;
+    color: #BDBDBD;
+    right: 20px;
+    bottom: 20px;
+    font-weight: normal;
+    font-family:Arial, Helvetica, sans-serif;
+} 
