@@ -1,11 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import styles from './PlacementByProduct.module.css';
+import styles from '../PlacementByProduct.module.css';
 import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
+import { useSelector } from 'react-redux';
 
 const ResultHistory = props => {
     const [resultResult, setResultResult] = useState([]);
+    const placement = useSelector(state => state.placement);
     const inputEl = useRef([]);
     const resultRef = useRef(null);
     var led_xScale = null;
@@ -82,7 +84,7 @@ const ResultHistory = props => {
 
             drawChart(led_svg, props.data[i], i);
             resultStr.push(
-                <div className={styles.resultViewResult}>
+                <div className={styles.resultViewResult} key={i}>
                     <br />
                     {'[' + props.data[i].quntity + ']   ' + props.data[i].slot}
                 </div>,
@@ -168,11 +170,14 @@ const ResultHistory = props => {
 
     return (
         <div className={styles.resultView}>
+            <span className={styles.title}>Placement Result</span>
+            <span className={styles.subTitle}>{`bin : ${placement.bin_list}`}</span>
             <div ref={resultRef} className={styles.resultViewChart}></div>
             <div className={styles.resultViewChartFrame}>
                 {props.data.map((v, i) => {
                     return (
                         <div
+                            key={v.slot.slice(0, 10)}
                             className={styles.resultViewChart}
                             ref={el => (inputEl.current[i] = el)}
                         ></div>

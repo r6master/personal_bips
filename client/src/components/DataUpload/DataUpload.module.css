@@ -85,11 +85,12 @@
 
 ::-webkit-file-upload-button {
   color: white;
-  background: #0098f0;
+  background: #1890ff;
   padding: 7px;
-  border-radius: 10px;
+  border-radius: 4px;
   margin-bottom: 0.8cm;
   margin-top: 0.5cm;
+  cursor: pointer;
 }
 
 .logLayout {

@@ -144,7 +144,7 @@ const query = {
   create_placement: (user_id, product_code) =>
     pool.query(
       `INSERT INTO placement(user_id, product_code)
-        VALUES  ($1, $2, $3) RETURNING (id)`,
+        VALUES  ($1, $2) RETURNING (id)`,
       [user_id, product_code]
     ),
   create_placement_quantity: (placement_id, quantity) =>

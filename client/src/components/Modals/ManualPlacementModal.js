@@ -1,5 +1,5 @@
 import { Button, Modal } from 'antd';
-import React, {  useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './Modals.module.css';
 import { ActionCreators } from 'redux-undo';
@@ -110,8 +110,7 @@ const ManualPlacementModal = props => {
     };
 
     const onUndo = () => {
-        if(manual_placement.past.length === 1)
-            return;
+        if (manual_placement.past.length === 1) return;
 
         let pastData = manual_placement.past[manual_placement.past.length - 1].data;
 
@@ -135,8 +134,7 @@ const ManualPlacementModal = props => {
     };
 
     const onReset = () => {
-        if(manual_placement.past.length === 1)
-            return;
+        if (manual_placement.past.length === 1) return;
 
         const data = manual_placement.past[1].data;
         dispatch(ActionCreators.jumpToPast(1));
@@ -172,7 +170,7 @@ const ManualPlacementModal = props => {
                     ? xMax(data[0].coords)
                     : xMax(data[1].coords),
             ]) // input
-            .range([100,900]); // output
+            .range([100, 900]); // output
 
         var all_led_yScale = scaleLinear()
             .domain([
@@ -183,7 +181,7 @@ const ManualPlacementModal = props => {
                     ? yMax(data[0].coords)
                     : yMax(data[1].coords),
             ]) // input
-            .range([100,900]); // output
+            .range([100, 900]); // output
 
         let all_transform;
 
@@ -191,7 +189,7 @@ const ManualPlacementModal = props => {
             .append('svg') //캔버스영역
             .attr('id', 'all_svg')
             .attr('class', styles.drawSgv)
-            .attr('viewBox','0 0 1000 1000');
+            .attr('viewBox', '0 0 1000 1000');
 
         const all_g = all_svg.append('g');
 
@@ -246,11 +244,11 @@ const ManualPlacementModal = props => {
             //led
             var led_xScale = scaleLinear()
                 .domain([xMin(element.coords), xMax(element.coords)]) // input
-                .range([100,900]); // output
+                .range([100, 900]); // output
 
             var led_yScale = scaleLinear()
                 .domain([yMin(element.coords), yMax(element.coords)]) // input
-                .range([100,900]); // output
+                .range([100, 900]); // output
 
             if (element.id === 1) {
                 ref = led_ref1;
@@ -263,7 +261,7 @@ const ManualPlacementModal = props => {
                 .append('svg') //캔버스영역
                 .attr('id', 'svg' + element.id)
                 .attr('class', styles.drawSgv)
-                .attr('viewBox','0 0 1000 1000');;
+                .attr('viewBox', '0 0 1000 1000');
 
             const g = svg.append('g');
 
@@ -392,9 +390,9 @@ const ManualPlacementModal = props => {
             onCancel={onCancel}
             title="Manual Placement"
             visible={props.visible}
-            width="90%"
+            width="75%"
         >
-            <div className={styles.rowLayout}>
+            <div className={styles.topLayout}>
                 <div className={styles.targetLayout}>
                     <div className={styles.manualPlacementTitle}>Switch Target</div>
                     <div className={styles.slotLabel}>
@@ -402,21 +400,25 @@ const ManualPlacementModal = props => {
                     </div>
                 </div>
                 <div className={styles.buttonLayout}>
-                    <Button className={styles.manualPlacementButton} onClick={onApply}>
-                        Apply
-                    </Button>
-                    <Button className={styles.manualPlacementButton} onClick={onUndo}>
-                        Undo
-                    </Button>
-                    <Button className={styles.manualPlacementButton} onClick={onReset}>
-                        Reset
-                    </Button>
-                    <Button className={styles.manualPlacementButton} onClick={onSwitch}>
-                        Switch
-                    </Button>
-                    <Button className={styles.manualPlacementButton} onClick={onCancel}>
-                        Close
-                    </Button>
+                    <div className="actionButtons">
+                        <Button className={styles.manualPlacementButton} onClick={onReset}>
+                            Reset
+                        </Button>
+                        <Button className={styles.manualPlacementButton} onClick={onUndo}>
+                            Undo
+                        </Button>
+                        <Button className={styles.manualPlacementButton} onClick={onSwitch}>
+                            Switch
+                        </Button>
+                    </div>
+                    <div className="confirmButtons">
+                        <Button className={styles.manualPlacementButton} onClick={onCancel}>
+                            Cancel
+                        </Button>
+                        <Button className={styles.manualPlacementButton} onClick={onApply}>
+                            Apply
+                        </Button>
+                    </div>
                 </div>
             </div>
             <div className={styles.rowLayout}>
