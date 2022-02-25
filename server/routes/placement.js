@@ -206,7 +206,6 @@ module.exports = (app) => {
         req.user.id,
         req.body.product_code
       );
-
       req.body.placement.forEach(async (element) => {
         const placement_quantity1 = await query.create_placement_quantity(
           placement.rows[0].id,

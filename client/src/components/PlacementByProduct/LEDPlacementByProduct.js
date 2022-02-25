@@ -8,7 +8,6 @@ import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
 import {
-    fetchPlacementBom,
     resetPlacementResultData,
     resetLEDPlacements,
     resetSelectedItem,
@@ -21,12 +20,11 @@ import ManualPlacementModal from '../Modals/ManualPlacementModal';
 
 const { Option } = Select;
 
-const LEDPlacementByProduct = () => {
+const LEDPlacementByProduct = props => {
     const dispatch = useDispatch();
     const placement = useSelector(state => state.placement);
     const product = useSelector(state => state.product);
     const manual_placement = useSelector(state => state.manual_placement);
-
     const [loading, setLoading] = useState(false);
     const [isNewWindow, setIsNewWindow] = useState(false);
     const [isManualPlacement, setIsManualPlacement] = useState(false);
@@ -40,6 +38,7 @@ const LEDPlacementByProduct = () => {
     const [radiusResult, setRadiusResultValue] = useState(0);
     const [resultResult, setResultResult] = useState([]);
     const [isDisabled, setIsDisabled] = useState(false);
+    const [showResultScreen, setShowResultScreen] = useState(false);
     const [isBinSelectDisabled, setIsBinSelectDisabled] = useState(false);
 
     const radioStyle = {
@@ -50,6 +49,13 @@ const LEDPlacementByProduct = () => {
     const led1_ref = useRef(null);
     const led2_ref = useRef(null);
     const led_ref = useRef(null);
+
+    useEffect(() => {
+        if (product.selected_product) {
+            setShowResultScreen(false);
+            setIsDisabled(false);
+        }
+    }, [product.selected_product]);
 
     useEffect(() => {
         if (placement.led_placements.length > 1) {
@@ -175,26 +181,33 @@ const LEDPlacementByProduct = () => {
         var led1_svg = select(led1_ref.current)
             .append('svg')
             .attr('id', 'bin_' + bin + 'led1_chart')
-            .attr('width', 200)
-            .attr('height', 200)
+            .attr('width', 180)
+            .attr('height', 180)
+            // .attr('width', 200)
+            // .attr('height', 200)
             .append('g')
-            .attr('transform', 'translate(35,30)');
+            // .attr('transform', 'translate(35,30)');
+            .attr('transform', 'translate(30,30)');
 
         var led2_svg = select(led2_ref.current)
             .append('svg')
             .attr('id', 'bin_' + bin + 'led2_chart')
-            .attr('width', 200)
-            .attr('height', 200)
+            .attr('width', 180)
+            .attr('height', 180)
+            // .attr('width', 200)
+            // .attr('height', 200)
             .append('g')
-            .attr('transform', 'translate(35,30)');
+            .attr('transform', 'translate(30,30)');
 
         var led_svg = select(led_ref.current)
             .append('svg')
             .attr('id', 'bin_' + bin + 'led_chart')
-            .attr('width', 200)
-            .attr('height', 200)
+            .attr('width', 180)
+            .attr('height', 180)
+            // .attr('width', 200)
+            // .attr('height', 200)
             .append('g')
-            .attr('transform', 'translate(35,30)');
+            .attr('transform', 'translate(30,30)');
 
         led1_svg
             .append('g')
@@ -304,9 +317,7 @@ const LEDPlacementByProduct = () => {
 
             setLoading(true);
             let result = placement.led_placements;
-            console.log('Result', result);
-            result.map(async element => {
-                console.log('Element', element);
+            result.map(async (element, index) => {
                 if (element.bin === bin) {
                     element['algorithm'] = algorithmValue;
                     element['product_code'] = product.selected_product;
@@ -346,25 +357,13 @@ const LEDPlacementByProduct = () => {
                         bin2_count: element['bin2'],
                         bin_coords: element['bin_coords'],
                         radius: element['radius'],
-                        radius: 24,
+                        // radius: 24,
                     });
-                    // const request = await axios.put(
-                    //     '/api/placement_execution?product_code=' +
-                    //         element['product_code'] +
-                    //         '&algorithm=' +
-                    //         element['algorithm'] +
-                    //         '&bin1_count=' +
-                    //         element['bin1'] +
-                    //         '&bin2_count=' +
-                    //         element['bin2'] +
-                    //         '&bin_coords=' +
-                    //         element['bin_coords'] +
-                    //         '&radius=' +
-                    //         element['radius'],
-                    // );
+
                     const { data } = request;
 
                     if (data.message === 'success') {
+                        setShowResultScreen(true);
                         notification.success({
                             message: 'success',
                             description: '분석에 성공하였습니다.',
@@ -428,7 +427,10 @@ const LEDPlacementByProduct = () => {
                         slotStr = slotStr.slice(0, -1);
 
                         resultStr.push(
-                            <div className={styles.resultViewResult}>
+                            <div
+                                className={styles.resultViewResult}
+                                key={result[index].coords[0].x}
+                            >
                                 <br />
                                 {'[' + data.bin1_coords.length + ']   ' + slotStr}
                             </div>,
@@ -441,7 +443,10 @@ const LEDPlacementByProduct = () => {
                         slotStr = slotStr.slice(0, -1);
 
                         resultStr.push(
-                            <div className={styles.resultViewResult}>
+                            <div
+                                className={styles.resultViewResult}
+                                key={result[index].coords[0].y}
+                            >
                                 <br />
                                 {'[' + data.bin2_coords.length + ']   ' + slotStr}
                             </div>,
@@ -594,7 +599,12 @@ const LEDPlacementByProduct = () => {
             });
             obj['slotStr'] = slotStr.slice(0, -1);
 
-            children.push(<div>{'[' + obj['quantity'] + ']   ' + obj['slotStr'] + '\n'}</div>);
+            children.push(
+                <div key={`${element.bin}_${element.id}`}>
+                    <br />
+                    {'[' + obj['quantity'] + ']   ' + obj['slotStr'] + '\n'}
+                </div>,
+            );
 
             coordOutput.push(obj);
         });
@@ -610,6 +620,7 @@ const LEDPlacementByProduct = () => {
         if (data === 'success') {
             Modal.info({
                 title: '최종결과',
+                width: '600px',
                 content: <div>{children}</div>,
                 onOk() {
                     // dispatch(fetchPlacementBom());
@@ -667,31 +678,11 @@ const LEDPlacementByProduct = () => {
 
     return (
         <div className={styles.LEDLayout}>
-            <div className={styles.LEDLayoutTop}>
-                {parentBin === null && (
-                    <Button
-                        type="default"
-                        onClick={onClickResult}
-                        className={styles.resultButton}
-                        icon="download"
-                    >
-                        배치결과
-                    </Button>
-                )}
-
-                <Button
-                    type="default"
-                    onClick={onClickNewWindow}
-                    className={styles.addButton}
-                    disabled={isNewWindow}
-                    icon="plus"
-                />
-            </div>
             <div className={styles.LEDLayoutMiddle}>
                 <div className={styles.LeftContents}>
                     <div className={styles.LeftTop}>
                         {parentBin === null ? (
-                            <div className={styles.title}>초기배치</div>
+                            <div className={styles.title}>Placement</div>
                         ) : (
                             <div className={styles.title}>
                                 bin
@@ -720,6 +711,7 @@ const LEDPlacementByProduct = () => {
                             value={bin2Value}
                             disabled={isDisabled}
                         />
+
                         <div className={styles.subTitle}>Algorithm Selection</div>
                         <Radio.Group
                             className={styles.algorithmRadioStyle}
@@ -780,27 +772,63 @@ const LEDPlacementByProduct = () => {
                         </Button>
                     </div>
                 </div>
-                <div className={styles.RightContents}>
-                    {placement.result.length > 0 &&
-                        Array.isArray(placement.result) &&
-                        placement.result.filter(element => element.bin === bin).length > 0 && (
-                            <div className={styles.manualBTNLayout}>
-                                <Button
-                                    type="primary"
-                                    onClick={onClickManualPlacement}
-                                    className={styles.manualButton}
-                                    disabled={isDisabled}
-                                >
-                                    수동보정
-                                </Button>
+
+                {showResultScreen && (
+                    <div className={styles.RightContents}>
+                        <span className={styles.title}>Placement result</span>
+                        <div className={styles.ChartContainer}>
+                            <div className={styles.ResultChart}>
+                                <div ref={led1_ref} className={styles.led1_dot_chart} />
+                                <div ref={led2_ref} className={styles.led2_dot_chart} />
+                                <div ref={led_ref} className={styles.led_dot_chart} />
                             </div>
-                        )}
-                    <div ref={led1_ref} className={styles.led1_dot_chart} />
-                    <div ref={led2_ref} className={styles.led2_dot_chart} />
-                    <div ref={led_ref} className={styles.led_dot_chart} />
-                    <div className={styles.ledResultLine}>{resultResult}</div>
-                </div>
+                            {placement.result.length > 0 &&
+                                Array.isArray(placement.result) &&
+                                placement.result.filter(element => element.bin === bin).length >
+                                    0 && (
+                                    <div className={styles.manualBTNLayout}>
+                                        <Button
+                                            type="primary"
+                                            onClick={onClickManualPlacement}
+                                            className={styles.manualButton}
+                                            disabled={isDisabled}
+                                        >
+                                            수동보정
+                                        </Button>
+                                    </div>
+                                )}
+                        </div>
+
+                        <div className={styles.ledResultLine}>{resultResult}</div>
+                        <div className={styles.LEDLayoutBottom}>
+                            {/* {parentBin === null && ( */}
+                            {props.lastPlacement && (
+                                <Button
+                                    // type="default"
+                                    type="primary"
+                                    onClick={onClickResult}
+                                    className={styles.resultButton}
+                                    icon="download"
+                                >
+                                    See Result
+                                </Button>
+                            )}
+
+                            <Button
+                                type="primary"
+                                onClick={onClickNewWindow}
+                                className={styles.addButton}
+                                // disabled={isNewWindow}
+                                disabled={isDisabled}
+                                icon="plus"
+                            >
+                                Additional Placement
+                            </Button>
+                        </div>
+                    </div>
+                )}
             </div>
+
             {manual_placement.present.data.length !== 0 && (
                 <ManualPlacementModal
                     data={manual_placement.present.data}
@@ -809,13 +837,6 @@ const LEDPlacementByProduct = () => {
                     onApply={applyManualPlacement}
                 />
             )}
-            <button
-                onClick={() => {
-                    console.log(product.selected_product);
-                }}
-            >
-                Click
-            </button>
         </div>
     );
 };

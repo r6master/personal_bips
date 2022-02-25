@@ -31,188 +31,6 @@ export const selectModule = (name, id) => ({
     },
 });
 
-// export const fetchOrderMasterData = status_code => async dispatch => {
-//     dispatch({
-//         type: types.FETCH_ORDER_MASTER_REQUEST,
-//         payload: true,
-//     });
-//     try {
-//         const request = await axios.get('/api/order_master?status_code=' + status_code);
-//         const { data } = request;
-
-//         dispatch({
-//             type: types.FETCH_ORDER_MASTER_SUCCESS,
-//             payload: data,
-//         });
-//     } catch (err) {
-//         dispatch({
-//             type: types.FETCH_ORDER_MASTER_FAIL,
-//             payload: err,
-//         });
-//     }
-// };
-
-// export const resetOrderMasterData = () => ({
-//     type: types.RESET_ORDER_MASTER,
-// });
-
-// export const fetchAllocationOrderMasterData = () => async dispatch => {
-//     dispatch({
-//         type: types.FETCH_ALLOCATION_ORDER_MASTER_REQUEST,
-//         payload: true,
-//     });
-//     try {
-//         const request = await axios.get('/api/allocation_order_master');
-//         const { data } = request;
-
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_ORDER_MASTER_SUCCESS,
-//             payload: data,
-//         });
-//     } catch (err) {
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_ORDER_MASTER_FAIL,
-//             payload: err,
-//         });
-//     }
-// };
-
-// export const resetAllocationOrderMasterData = () => ({
-//     type: types.RESET_ALLOCATION_ORDER_MASTER,
-// });
-
-// export const fetchAllocationBomData = codes => async dispatch => {
-//     dispatch({
-//         type: types.FETCH_ALLOCATION_BOM_REQUEST,
-//         payload: true,
-//     });
-//     try {
-//         const request = await axios.get(`/api/allocation_bom?codes=${codes}`);
-//         const { data } = request;
-
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_BOM_SUCCESS,
-//             payload: data,
-//         });
-//     } catch (err) {
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_BOM_FAIL,
-//             payload: err,
-//         });
-//     }
-// };
-
-// export const resetAllocationBomData = () => ({
-//     type: types.RESET_ALLOCATION_BOM,
-// });
-
-// export const fetchAllocationBinData = part_codes => async dispatch => {
-//     dispatch({
-//         type: types.FETCH_ALLOCATION_BIN_REQUEST,
-//         payload: true,
-//     });
-//     try {
-//         const request = await axios.get('/api/allocation_bin?part_codes=' + part_codes);
-//         const { data } = request;
-
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_BIN_SUCCESS,
-//             payload: data,
-//         });
-//     } catch (err) {
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_BIN_FAIL,
-//             payload: err,
-//         });
-//     }
-// };
-
-// export const resetAllocationBinData = () => ({
-//     type: types.RESET_ALLOCATION_BIN,
-// });
-
-// export const fetchAllocationStockData = part_codes => async dispatch => {
-//     dispatch({
-//         type: types.FETCH_ALLOCATION_STOCK_REQUEST,
-//         payload: true,
-//     });
-//     try {
-//         const request = await axios.get('/api/allocation_stock?part_codes=' + part_codes + '');
-//         const { data } = request;
-
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_STOCK_SUCCESS,
-//             payload: data,
-//         });
-//     } catch (err) {
-//         dispatch({
-//             type: types.FETCH_ALLOCATION_STOCK_FAIL,
-//             payload: err,
-//         });
-//     }
-// };
-
-// export const resetAllocationStockData = () => ({
-//     type: types.RESET_ALLOCATION_STOCK,
-// });
-
-// export const fetchPlacementOrderMasterData = () => async dispatch => {
-//     dispatch({
-//         type: types.FETCH_PLACEMENT_ORDER_MASTER_REQUEST,
-//         payload: true,
-//     });
-//     try {
-//         const request = await axios.get('/api/placement_order_master');
-//         const { data } = request;
-
-//         dispatch({
-//             type: types.FETCH_PLACEMENT_ORDER_MASTER_SUCCESS,
-//             payload: data,
-//         });
-//     } catch (err) {
-//         dispatch({
-//             type: types.FETCH_PLACEMENT_ORDER_MASTER_FAIL,
-//             payload: err,
-//         });
-//     }
-// };
-
-// export const resetPlacementOrderMasterData = () => ({
-//     type: types.RESET_PLACEMENT_ORDER_MASTER,
-// });
-
-// export const fetchPlacementAllocationResultData =
-//     (order_number, product_code) => async dispatch => {
-//         dispatch({
-//             type: types.FETCH_PLACEMENT_ALLOCATION_RESULT_REQUEST,
-//             payload: true,
-//         });
-//         try {
-//             const request = await axios.get(
-//                 '/api/placement_allocation_result?order_number=' +
-//                     order_number +
-//                     '&product_code=' +
-//                     product_code,
-//             );
-//             const { data } = request;
-
-//             dispatch({
-//                 type: types.FETCH_PLACEMENT_ALLOCATION_RESULT_SUCCESS,
-//                 payload: data,
-//             });
-//         } catch (err) {
-//             dispatch({
-//                 type: types.FETCH_PLACEMENT_ALLOCATION_RESULT_FAIL,
-//                 payload: err,
-//             });
-//         }
-//     };
-
-// export const resetPlacementAllocationResultData = () => ({
-//     type: types.RESET_PLACEMENT_ALLOCATION_RESULT,
-//     payload: [],
-// });
-
 export const fetchPlacementResultData = product_code => async dispatch => {
     dispatch({
         type: types.FETCH_PLACEMENT_RESULT_REQUEST,
@@ -410,4 +228,15 @@ export const fetchCoordinates = product_code => async dispatch => {
 
 export const resetCoordinates = () => ({
     type: types.RESET_COORDINATES,
+});
+
+export const setBinList = binList => dispatch => {
+    dispatch({
+        type: types.SET_BIN_LIST,
+        payload: binList,
+    });
+};
+
+export const resetBinList = () => ({
+    type: types.RESET_BIN_LIST,
 });

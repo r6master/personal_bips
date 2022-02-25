@@ -13,6 +13,7 @@ import {
     resetPlacementResultData,
     fetchPlacementResultData,
     setLEDPlacements,
+    resetBinList,
 } from '../../actions';
 
 function ProductListTable(props) {
@@ -38,6 +39,7 @@ function ProductListTable(props) {
         setSelectedRowKeys(selectedRowKeys);
         dispatch(selectProduct(selectedRowKeys[0]));
         initLEDPlacement(selectedRowKeys[0]);
+        dispatch(resetBinList());
     };
 
     const initLEDPlacement = productCode => {
@@ -117,6 +119,8 @@ function ProductListTable(props) {
             title: '생산품목코드',
             dataIndex: 'product_code',
             key: 'product_code',
+            // ellipsis: true,
+            width: '55%',
             sorter: (a, b) => a.product_code.localeCompare(b.product_code),
             ...getColumnSearchProps('product_code'),
         },
@@ -124,6 +128,8 @@ function ProductListTable(props) {
             title: 'Slots',
             dataIndex: 'count',
             key: 'count',
+            // ellipsis: true,
+            width: '30%',
             sorter: (a, b) => a.count.localeCompare(b.count),
             ...getColumnSearchProps('count'),
         },
@@ -143,14 +149,14 @@ function ProductListTable(props) {
     return (
         <div
             style={{
-                width: '500px',
+                width: '400px',
                 // height: '500px',
             }}
         >
             <Table
+                size="middle"
                 tableLayout="undefined"
-                pagination={{ pageSize: 6 }}
-                // scroll={{ x: 1000 }}
+                pagination={{ pageSize: 5 }}
                 rowKey={({ product_code }) => `${product_code}`}
                 rowSelection={rowSelection}
                 columns={columns}

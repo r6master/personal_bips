@@ -68,8 +68,10 @@ const CoordDataTable = () => {
         <div>
             <div className={styles.title}>Coordinates Data</div>
             <input type="file" id="file" onChange={e => filePathset(e)} />
+
             <div>
                 <Button
+                    type="primary"
                     icon="upload"
                     loading={loading}
                     onClick={() => {

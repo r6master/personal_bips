@@ -1,12 +1,8 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './DataUpload.module.css';
-// import OrderDataTable from './OrderDataTable';
-// import StockDataTable from './StockDataTable';
-// import BomDataTable from './BomDataTable';
 import CoordDataTable from './CoordDataTable';
 import { resetDataUploadLog } from '../../actions';
-import axios from 'axios';
 
 const DataUpload = () => {
     const dispatch = useDispatch();
