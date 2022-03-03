@@ -6,7 +6,7 @@ function PlacementHistory(props) {
     return (
         <section>
             <BinQuantityHistory />
-            {props.data.length != 0 && props.selectedBin !== '' ? (
+            {props.data.length !== 0 && props.selectedBin !== '' ? (
                 <ResultHistory data={props.data} />
             ) : null}
         </section>

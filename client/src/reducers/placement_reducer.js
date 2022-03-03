@@ -21,7 +21,6 @@ import {
 
 const INITIAL_STATE = {
     selected_item: null,
-    // selected_item: {},
     placement_result: [],
     placement_result_coord: [],
     led_placements: [],

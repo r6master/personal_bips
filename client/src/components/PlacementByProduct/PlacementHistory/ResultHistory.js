@@ -19,7 +19,7 @@ const ResultHistory = props => {
 
         select('#led_chart').remove();
 
-        var margin = { top: 10, right: 0, bottom: 0, left: 10 },
+        var margin = { top: 18, right: 0, bottom: 0, left: 18 },
             width = 150 - margin.left - margin.right,
             height = 150 - margin.top - margin.bottom;
 
@@ -41,8 +41,10 @@ const ResultHistory = props => {
         led_result_svg = select(resultRef.current)
             .append('svg')
             .attr('id', 'led_chart')
-            .attr('width', 200)
-            .attr('height', 200)
+            .attr('width', 180)
+            .attr('height', 180)
+            // .attr('width', 200)
+            // .attr('height', 200)
             .append('g')
             .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
 
@@ -65,8 +67,10 @@ const ResultHistory = props => {
             var led_svg = select(inputEl.current[i])
                 .append('svg')
                 .attr('id', 'led_chart' + i)
-                .attr('width', 200)
-                .attr('height', 200)
+                .attr('width', 180)
+                .attr('height', 180)
+                // .attr('width', 200)
+                // .attr('height', 200)
                 .append('g')
                 .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
 
@@ -145,7 +149,8 @@ const ResultHistory = props => {
                 return led_xScale(d.x);
             })
             .attr('cy', function (d) {
-                return led_xScale(d.y);
+                return led_yScale(d.y);
+                // return led_xScale(d.y);
             })
             .attr('r', 2);
         drawResultChart(coords1.coord, count < 6 ? color[count] : randomColor);
