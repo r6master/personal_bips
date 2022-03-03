@@ -52,7 +52,8 @@ const LEDPlacementByProduct = props => {
 
     useEffect(() => {
         if (product.selected_product) {
-            // setShowResultScreen(false);
+            setShowResultScreen(false);
+            setResultResult([]);
             setIsDisabled(false);
         }
     }, [product.selected_product]);
