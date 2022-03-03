@@ -8,12 +8,12 @@ import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
 import {
-    resetPlacementResultData,
-    resetLEDPlacements,
-    resetSelectedItem,
+    // resetPlacementResultData,
+    // resetLEDPlacements,
+    // resetSelectedItem,
+    // resetResult,
+    // resetResultCoord,
     setResult,
-    resetResult,
-    resetResultCoord,
     setManualPlacement,
 } from '../../actions';
 import ManualPlacementModal from '../Modals/ManualPlacementModal';
@@ -53,6 +53,7 @@ const LEDPlacementByProduct = props => {
     useEffect(() => {
         if (product.selected_product) {
             setShowResultScreen(false);
+            setResultResult([]);
             setIsDisabled(false);
         }
     }, [product.selected_product]);
@@ -623,12 +624,11 @@ const LEDPlacementByProduct = props => {
                 width: '600px',
                 content: <div>{children}</div>,
                 onOk() {
-                    // dispatch(fetchPlacementBom());
-                    dispatch(resetPlacementResultData());
-                    dispatch(resetLEDPlacements());
-                    dispatch(resetSelectedItem());
-                    dispatch(resetResult());
-                    dispatch(resetResultCoord());
+                    // dispatch(resetPlacementResultData());
+                    // dispatch(resetLEDPlacements());
+                    // dispatch(resetSelectedItem());
+                    // dispatch(resetResult());
+                    // dispatch(resetResultCoord());
                     select('#bin_' + parentBin + 'led1_chart').remove();
                     select('#bin_' + parentBin + 'led2_chart').remove();
                     select('#bin_' + parentBin + 'led_chart').remove();

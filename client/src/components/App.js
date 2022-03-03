@@ -16,9 +16,6 @@ const SignupForm = lazy(() => import('./SignupForm'));
 const TermsOfService = lazy(() => import('./TermsOfService'));
 const DataUpload = lazy(() => import('./DataUpload'));
 const CoordDisplay = lazy(() => import('./CoordDisplay'));
-// const OrderMaster = lazy(() => import('./OrderMaster'));
-// const Allocation = lazy(() => import('./Allocation'));
-// const Placement = lazy(() => import('./Placement'));
 const PlacementByProduct = lazy(() => import('./PlacementByProduct'));
 const UserList = lazy(() => import('./UserList'));
 
@@ -117,22 +114,6 @@ class App extends Component {
                                         }
                                     }}
                                 />
-
-                                {/* <PrivateRouteWithModule
-                                    path="/process/ordermaster"
-                                    component={OrderMaster}
-                                    featureID={6100}
-                                /> */}
-                                {/* <PrivateRouteWithModule
-                                    path="/process/allocation"
-                                    component={Allocation}
-                                    featureID={6100}
-                                /> */}
-                                {/* <PrivateRouteWithModule
-                                    path="/process/placement/order"
-                                    component={Placement}
-                                    featureID={6100}
-                                /> */}
                                 <PrivateRouteWithModule
                                     path="/process/placement/product"
                                     component={PlacementByProduct}

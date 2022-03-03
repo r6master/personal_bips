@@ -63,7 +63,6 @@ const BinQuantityHistory = () => {
             width: '50px',
             align: 'center',
             render: record => {
-                // return <Button shape="circle" icon="DeleteTwoTone" />;
                 return (
                     <Button type="link" onClick={() => handleDelete(record)}>
                         <AiTwotoneDelete size="1rem" />
@@ -86,10 +85,10 @@ const BinQuantityHistory = () => {
 
             <Table
                 rowSelection={rowSelection}
+                pagination={{ pageSize: 5 }}
                 size="middle"
                 columns={columns}
                 rowKey="bin_list"
-                // rowKey={({ id }) => `${id}`}
                 dataSource={product.selected_product ? placement.placement_result : null}
             />
         </div>

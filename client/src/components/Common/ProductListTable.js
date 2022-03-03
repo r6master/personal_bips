@@ -2,10 +2,7 @@ import { Table, Input, Button, Icon } from 'antd';
 import React, { useRef, useState, useEffect } from 'react';
 import Highlighter from 'react-highlight-words';
 import { useDispatch, useSelector } from 'react-redux';
-import { useHistory } from 'react-router-dom';
 import {
-    // fetchCoordinates,
-    // fetchPlacementResultData,
     resetCoordinates,
     resetSelectedProduct,
     fetchProductList,
@@ -20,7 +17,7 @@ function ProductListTable(props) {
     const dispatch = useDispatch();
     const productData = useSelector(state => state.product);
     let searchInput = useRef(null);
-    let history = useHistory();
+
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
     const [selectedRowKeys, setSelectedRowKeys] = useState([]);
@@ -119,7 +116,6 @@ function ProductListTable(props) {
             title: '생산품목코드',
             dataIndex: 'product_code',
             key: 'product_code',
-            // ellipsis: true,
             width: '55%',
             sorter: (a, b) => a.product_code.localeCompare(b.product_code),
             ...getColumnSearchProps('product_code'),
@@ -128,7 +124,6 @@ function ProductListTable(props) {
             title: 'Slots',
             dataIndex: 'count',
             key: 'count',
-            // ellipsis: true,
             width: '30%',
             sorter: (a, b) => a.count.localeCompare(b.count),
             ...getColumnSearchProps('count'),
