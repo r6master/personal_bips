@@ -62,28 +62,22 @@ const query = {
 
   get_placement_result_by_product_code: (product_code) =>
     pool.query(
-      `SELECT id,
-            bin_list
-            FROM (
-                SELECT   Row_number() OVER (partition BY bin_list ORDER BY date_placement DESC) AS rownum,
-                    id,
-                    bin_list
-                FROM (
-                    SELECT   inner_table.id,
-                        array_to_string(array_agg(quantity order BY quantity ASC), ':') AS bin_list,
-                        inner_table.                                                       date_placement
-                    FROM (
-                        SELECT pl.id,
-                                pq.id AS quantity_id,
-                                pq.quantity,
-                                pl.date_placement
-                        FROM   placement          AS pl
-                        JOIN   placement_quantity AS pq
-                        ON     pl.id = pq.placement_id
-                        WHERE  product_code = $1 ) AS inner_table
-                    GROUP BY inner_table.id,
-                        inner_table.date_placement ) AS data) AS result
-            WHERE  rownum = 1`,
+      `
+      SELECT   inner_table.id,
+        array_to_string(array_agg(quantity order BY quantity ASC), ':') AS bin_list,
+        inner_table.                                                       date_placement
+        FROM (
+        SELECT pl.id,
+              pq.id AS quantity_id,
+              pq.quantity,
+              pl.date_placement
+        FROM   placement          AS pl
+        JOIN   placement_quantity AS pq
+        ON     pl.id = pq.placement_id
+        WHERE  product_code = $1 ) AS inner_table
+        GROUP BY inner_table.id,
+        inner_table.date_placement 
+        ORDER BY bin_list, inner_table.date_placement `,
       [product_code]
     ),
 

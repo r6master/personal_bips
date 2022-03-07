@@ -1,6 +1,7 @@
 import logging
 import operator
 import numpy as np
+import math
 from energy_calc import separate_bin_list
 from energy_calc import pt_dist
 from energy_calc import id_to_dict
@@ -148,8 +149,25 @@ def string_distance(bin_list, dlist):
             # print('6.Start while loop again, reflecting the changes made.')
             id_to_dict(new_pt, dlist)['alloc_bin'] = small_bin_name
 
+def round_y(dlist):
+   sort_y1 = []
+   sort_y2 = []
+   for i in dlist:
+       sort_y1.append(round(i['xy_coord'][1]))
+       sort_y2.append(math.ceil(i['xy_coord'][1]))
+   sort_y1.sort()
+   sort_y2.sort()
+   if len(np.unique(sort_y1)) < len(np.unique(sort_y2)):
+       for j in dlist:
+           j['xy_coord'][1] = round(j['xy_coord'][1])
+   elif len(np.unique(sort_y1)) > len(np.unique(sort_y2)):
+       for j in dlist:
+           j['xy_coord'][1] = float(round(0.5 + j['xy_coord'][1]))
+   return dlist
+
 
 def bar_type(bin_list, dlist):
+    dlist = round_y(dlist)
     sort_list = []
     for i in dlist:
         sort_list.append([i['id'], i['xy_coord'][0], i['xy_coord'][1], i['alloc_bin']])

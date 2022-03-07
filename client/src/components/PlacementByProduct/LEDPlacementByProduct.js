@@ -8,11 +8,6 @@ import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
 import {
-    // resetPlacementResultData,
-    // resetLEDPlacements,
-    // resetSelectedItem,
-    // resetResult,
-    // resetResultCoord,
     setResult,
     setManualPlacement,
 } from '../../actions';
@@ -338,9 +333,9 @@ const LEDPlacementByProduct = props => {
                         }
 
                         coords.forEach(item => {
-                            coordStr += item.slot_name + ':';
-                            coordStr += item.x + ':';
-                            coordStr += item.y + ':';
+                            coordStr += item.slot_name + ',';
+                            coordStr += item.x + ',';
+                            coordStr += item.y + ',';
                             coordStr += item.string_restriction + ';';
                         });
                         element['bin_coords'] = coordStr;
@@ -423,7 +418,7 @@ const LEDPlacementByProduct = props => {
                         let resultStr = [];
                         let slotStr = '';
                         data.bin1_coords.forEach(item => {
-                            slotStr += item.slot_name + ':';
+                            slotStr += item.slot_name + ',';
                         });
                         slotStr = slotStr.slice(0, -1);
 
@@ -439,7 +434,7 @@ const LEDPlacementByProduct = props => {
 
                         slotStr = '';
                         data.bin2_coords.forEach(item => {
-                            slotStr += item.slot_name + ':';
+                            slotStr += item.slot_name + ',';
                         });
                         slotStr = slotStr.slice(0, -1);
 
@@ -596,7 +591,7 @@ const LEDPlacementByProduct = props => {
             obj['quantity'] = element.coords.length;
 
             element.coords.forEach(item => {
-                slotStr += item.slot_name + ':';
+                slotStr += item.slot_name + ',';
             });
             obj['slotStr'] = slotStr.slice(0, -1);
 
@@ -624,11 +619,6 @@ const LEDPlacementByProduct = props => {
                 width: '600px',
                 content: <div>{children}</div>,
                 onOk() {
-                    // dispatch(resetPlacementResultData());
-                    // dispatch(resetLEDPlacements());
-                    // dispatch(resetSelectedItem());
-                    // dispatch(resetResult());
-                    // dispatch(resetResultCoord());
                     select('#bin_' + parentBin + 'led1_chart').remove();
                     select('#bin_' + parentBin + 'led2_chart').remove();
                     select('#bin_' + parentBin + 'led_chart').remove();
@@ -730,9 +720,6 @@ const LEDPlacementByProduct = props => {
                             </Radio>
                             <Radio style={radioStyle} value={'1'}>
                                 Energy algorithm with1bin
-                            </Radio>
-                            <Radio style={radioStyle} value={'4'}>
-                                String restriction
                             </Radio>
                             <Radio style={radioStyle} value={'6'}>
                                 superpixels

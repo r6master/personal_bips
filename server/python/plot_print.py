@@ -120,31 +120,13 @@ def plot_string(dlist_all_pts, pause):
 
 #def print_output(bin_list, dlist_all_pts):
 def print_output(bin_list, dlist_all_pts, r_result):
-    total_energy = 0
-    #_print('')
-    for i in bin_list:
-        this_bin_list = []
-        #total_energy_of_this_bin = t_energy_of_bin(i, dlist_all_pts)
-        bom_record = ''
-        for j in get_bin_dlist(i, dlist_all_pts):
-            this_bin_list.append(j['id'])
-            bom_record += j['id'] + ','
-        #_print(f"{i}: {len(this_bin_list)} LEDs")#, Total energy: {round(total_energy_of_this_bin, 5)}")
-        # print(this_bin_list)
-        #_print(bom_record[:len(bom_record) - 1])
-        #total_energy += total_energy_of_this_bin
-    #print(f"\nTotal energy of all bins: {round(total_energy, 5)} \n\n")
-
     bom_record = ''
     for i in bin_list:
         this_bin_list = []
         for j in get_bin_dlist(i, dlist_all_pts):
             this_bin_list.append(j['id'])
-            bom_record += j['id'] + ':'
-        #print(f"{i}: {len(this_bin_list)} LEDs")#, Total energy: {round(total_energy_of_this_bin, 5)}")
-        # print(this_bin_list)
+            bom_record += j['id'] + ','
         bom_record = bom_record.rstrip(bom_record[-1])
         bom_record += ';'
-    #print(bom_record[:len(bom_record) - 1], r_result)
     print(bom_record, r_result)
     return
