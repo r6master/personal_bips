@@ -56,7 +56,7 @@ module.exports = (app) => {
             element.results
               .toString()
               .split(";")[0]
-              .split(":")
+              .split(",")
               .forEach((element) => {
                 slot_names1 += "'" + element + "',";
               });
@@ -150,7 +150,7 @@ module.exports = (app) => {
           data
             .toString()
             .split(";")[0]
-            .split(":")
+            .split(",")
             .forEach((element) => {
               slot_names1 += "'" + element + "',";
             });
@@ -160,7 +160,7 @@ module.exports = (app) => {
           data
             .toString()
             .split(";")[1]
-            .split(":")
+            .split(",")
             .forEach((element) => {
               slot_names2 += "'" + element + "',";
             });

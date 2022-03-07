@@ -88,7 +88,7 @@ const BinQuantityHistory = () => {
                 pagination={{ pageSize: 5 }}
                 size="middle"
                 columns={columns}
-                rowKey="bin_list"
+                rowKey="id"
                 dataSource={product.selected_product ? placement.placement_result : null}
             />
         </div>
