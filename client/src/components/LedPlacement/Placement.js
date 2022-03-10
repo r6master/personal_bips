@@ -1,17 +1,16 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import styles from './PlacementByProduct.module.css';
+import styles from './LedPlacement.module.css';
 import { Select, Input, Button, Radio, notification, Modal } from 'antd';
-import { setLEDPlacements } from '../../actions';
+import { resetResultCoord, setLEDPlacements } from '../../actions';
 import axios from 'axios';
 import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
-import {
-    setResult,
-    setManualPlacement,
-} from '../../actions';
+import { setResult, setManualPlacement } from '../../actions';
 import ManualPlacementModal from '../Modals/ManualPlacementModal';
+import ConfirmModal from '../Common/ConfirmModal';
+import getResultCoord from '../../utils/getResultCoord';
 
 const { Option } = Select;
 
@@ -36,6 +35,10 @@ const LEDPlacementByProduct = props => {
     const [showResultScreen, setShowResultScreen] = useState(false);
     const [isBinSelectDisabled, setIsBinSelectDisabled] = useState(false);
 
+    const [isSaveModal, setIsSaveModal] = useState(false);
+    const [isResultModal, setIsResultModal] = useState(false);
+    const [resultCoords, setResultCoords] = useState([]);
+
     const radioStyle = {
         display: 'block',
         height: '30px',
@@ -49,6 +52,7 @@ const LEDPlacementByProduct = props => {
         if (product.selected_product) {
             setShowResultScreen(false);
             setResultResult([]);
+            setResultCoords([]);
             setIsDisabled(false);
         }
     }, [product.selected_product]);
@@ -179,8 +183,6 @@ const LEDPlacementByProduct = props => {
             .attr('id', 'bin_' + bin + 'led1_chart')
             .attr('width', 180)
             .attr('height', 180)
-            // .attr('width', 200)
-            // .attr('height', 200)
             .append('g')
             // .attr('transform', 'translate(35,30)');
             .attr('transform', 'translate(30,30)');
@@ -190,8 +192,6 @@ const LEDPlacementByProduct = props => {
             .attr('id', 'bin_' + bin + 'led2_chart')
             .attr('width', 180)
             .attr('height', 180)
-            // .attr('width', 200)
-            // .attr('height', 200)
             .append('g')
             .attr('transform', 'translate(30,30)');
 
@@ -200,8 +200,6 @@ const LEDPlacementByProduct = props => {
             .attr('id', 'bin_' + bin + 'led_chart')
             .attr('width', 180)
             .attr('height', 180)
-            // .attr('width', 200)
-            // .attr('height', 200)
             .append('g')
             .attr('transform', 'translate(30,30)');
 
@@ -333,10 +331,11 @@ const LEDPlacementByProduct = props => {
                         }
 
                         coords.forEach(item => {
-                            coordStr += item.slot_name + ',';
-                            coordStr += item.x + ',';
-                            coordStr += item.y + ',';
-                            coordStr += item.string_restriction + ';';
+                            coordStr += item.slot_name + ':';
+                            coordStr += item.x + ':';
+                            coordStr += item.y + ':';
+                            coordStr += ';';
+                            // coordStr += item.string_restriction + ';';
                         });
                         element['bin_coords'] = coordStr;
                     }
@@ -580,10 +579,10 @@ const LEDPlacementByProduct = props => {
         dispatch(setLEDPlacements(result));
     };
 
-    const onClickResult = async () => {
+    const onSave = async () => {
         if (product.selected_product === '' || placement.led_placements.length === 0) return;
 
-        const children = [];
+        // const children = [];
         let coordOutput = [];
         placement.result.forEach(element => {
             let obj = {};
@@ -595,18 +594,11 @@ const LEDPlacementByProduct = props => {
             });
             obj['slotStr'] = slotStr.slice(0, -1);
 
-            children.push(
-                <div key={`${element.bin}_${element.id}`}>
-                    <br />
-                    {'[' + obj['quantity'] + ']   ' + obj['slotStr'] + '\n'}
-                </div>,
-            );
-
             coordOutput.push(obj);
         });
 
         const request = await axios.post('/api/placement', {
-            // order_number: null,
+            order_number: null,
             product_code: product.selected_product,
             placement: coordOutput,
         });
@@ -614,16 +606,9 @@ const LEDPlacementByProduct = props => {
         const { data } = request;
 
         if (data === 'success') {
-            Modal.info({
-                title: '최종결과',
-                width: '600px',
-                content: <div>{children}</div>,
-                onOk() {
-                    select('#bin_' + parentBin + 'led1_chart').remove();
-                    select('#bin_' + parentBin + 'led2_chart').remove();
-                    select('#bin_' + parentBin + 'led_chart').remove();
-                },
-            });
+            // dispatch(resetResultCoord());
+            setResultCoords([]);
+            setIsSaveModal(false);
         } else {
             notification.error({
                 message: 'error',
@@ -664,6 +649,32 @@ const LEDPlacementByProduct = props => {
 
         setResult(data);
         setIsManualPlacement(false);
+    };
+
+    const onClickResult = () => {
+        if (product.selected_product === '' || placement.led_placements.length === 0) return;
+
+        // const children = getResultCoord(placement);
+
+        setResultCoords(getResultCoord(placement));
+        setIsResultModal(true);
+    };
+
+    const onClickSave = () => {
+        if (product.selected_product === '' || placement.led_placements.length === 0) return;
+
+        // const children = getResultCoord(placement);
+
+        setResultCoords(getResultCoord(placement));
+        setIsSaveModal(true);
+    };
+
+    const onCancelSaveModal = () => {
+        setIsSaveModal(false);
+    };
+
+    const onCancelResultModal = () => {
+        setIsResultModal(false);
     };
 
     return (
@@ -790,15 +801,26 @@ const LEDPlacementByProduct = props => {
                         <div className={styles.LEDLayoutBottom}>
                             {/* {parentBin === null && ( */}
                             {props.lastPlacement && (
-                                <Button
-                                    // type="default"
-                                    type="primary"
-                                    onClick={onClickResult}
-                                    className={styles.resultButton}
-                                    icon="download"
-                                >
-                                    See Result
-                                </Button>
+                                <div>
+                                    <Button
+                                        // type="default"
+                                        type="primary"
+                                        onClick={onClickResult}
+                                        className={styles.resultButton}
+                                        icon="download"
+                                    >
+                                        See Result
+                                    </Button>
+                                    <Button
+                                        // type="default"
+                                        type="primary"
+                                        onClick={onClickSave}
+                                        className={styles.resultButton}
+                                        icon="save"
+                                    >
+                                        Save Result
+                                    </Button>
+                                </div>
                             )}
 
                             <Button
@@ -824,6 +846,20 @@ const LEDPlacementByProduct = props => {
                     onApply={applyManualPlacement}
                 />
             )}
+            <ConfirmModal
+                title={'Save'}
+                visible={isSaveModal}
+                onConfirm={onSave}
+                onCancel={onCancelSaveModal}
+                content={resultCoords}
+            />
+            <ConfirmModal
+                title={'Result'}
+                visible={isResultModal}
+                onConfirm={onCancelResultModal}
+                onCancel={onCancelResultModal}
+                content={resultCoords}
+            />
         </div>
     );
 };

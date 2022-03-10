@@ -11,6 +11,8 @@ import {
     fetchPlacementResultData,
     setLEDPlacements,
     resetBinList,
+    resetLEDPlacements,
+    resetResult,
 } from '../../actions';
 
 function ProductListTable(props) {
@@ -36,6 +38,7 @@ function ProductListTable(props) {
         setSelectedRowKeys(selectedRowKeys);
         dispatch(selectProduct(selectedRowKeys[0]));
         initLEDPlacement(selectedRowKeys[0]);
+        dispatch(resetResult());
         dispatch(resetBinList());
     };
 

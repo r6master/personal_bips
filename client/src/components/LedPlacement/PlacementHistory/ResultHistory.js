@@ -1,12 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
-import styles from '../PlacementByProduct.module.css';
+import styles from '../LedPlacement.module.css';
 import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
 import { useSelector } from 'react-redux';
+import { Button } from 'antd';
+import getResultCoord from '../../../utils/getResultCoord';
+import ConfirmModal from '../../Common/ConfirmModal';
+import LEDPlacementByProduct from '../Placement';
 
 const ResultHistory = props => {
     const [resultResult, setResultResult] = useState([]);
+    const [isResultModal, setIsResultModal] = useState(false);
+    const [resultCoords, setResultCoords] = useState([]);
+    const product = useSelector(state => state.product);
     const placement = useSelector(state => state.placement);
     const inputEl = useRef([]);
     const resultRef = useRef(null);
@@ -43,8 +50,6 @@ const ResultHistory = props => {
             .attr('id', 'led_chart')
             .attr('width', 180)
             .attr('height', 180)
-            // .attr('width', 200)
-            // .attr('height', 200)
             .append('g')
             .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
 
@@ -69,8 +74,6 @@ const ResultHistory = props => {
                 .attr('id', 'led_chart' + i)
                 .attr('width', 180)
                 .attr('height', 180)
-                // .attr('width', 200)
-                // .attr('height', 200)
                 .append('g')
                 .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
 
@@ -87,14 +90,15 @@ const ResultHistory = props => {
                 .call(d3.axisRight(led_yScale));
 
             drawChart(led_svg, props.data[i], i);
-            resultStr.push(
-                <div className={styles.resultViewResult} key={i}>
-                    <br />
-                    {'[' + props.data[i].quntity + ']   ' + props.data[i].slot}
-                </div>,
-            );
+            // resultStr.push(
+            //     <div className={styles.resultViewResult} key={i}>
+            //         <br />
+            //         {'[' + props.data[i].quntity + ']   ' + props.data[i].slot}
+            //     </div>,
+            // );
         }
-        setResultResult(resultStr);
+        // setResultResult(resultStr);
+        setResultCoords(getResultCoord(placement));
         return () => {};
     }, [props.data]);
 
@@ -146,6 +150,7 @@ const ResultHistory = props => {
             .attr('class', 'led1_dot') // Assign a class for styling
             .style('fill', '#' + (count < 6 ? color[count] : randomColor))
             .attr('cx', function (d, i) {
+                // console.log('cx', d);
                 return led_xScale(d.x);
             })
             .attr('cy', function (d) {
@@ -173,6 +178,17 @@ const ResultHistory = props => {
             .attr('r', 2);
     };
 
+    const onClickResult = () => {
+        if (product.selected_product === '' || placement.led_placements.length === 0) return;
+
+        // setResultCoords(getResultCoord(placement));
+        setIsResultModal(true);
+    };
+
+    const onCancelResultModal = () => {
+        setIsResultModal(false);
+    };
+
     return (
         <div className={styles.resultView}>
             <span className={styles.title}>Placement Result</span>
@@ -189,7 +205,28 @@ const ResultHistory = props => {
                     );
                 })}
             </div>
-            <div className={styles.resultViewResultFrame}>{resultResult}</div>
+            <div className={styles.resultViewResultFrame}>{resultCoords}</div>
+            {/* <div className={styles.resultViewResultFrame}>{resultResult}</div> */}
+            <div>
+                {' '}
+                <Button
+                    // type="default"
+                    type="primary"
+                    onClick={onClickResult}
+                    className={styles.resultButton}
+                    icon="download"
+                >
+                    See Result
+                </Button>
+            </div>
+            <ConfirmModal
+                title={'Result'}
+                visible={isResultModal}
+                onConfirm={onCancelResultModal}
+                onCancel={onCancelResultModal}
+                content={resultCoords}
+                // content={resultResult}
+            />
         </div>
     );
 };

@@ -109,7 +109,8 @@ module.exports = (app) => {
         coords.rows.forEach((element) => {
           coordsParam += element.slot_name + ":";
           coordsParam += element.x + ":";
-          coordsParam += element.y + ":";
+          coordsParam += element.y;
+          // coordsParam += element.y + ":";
           coordsParam += ";";
         });
       } else {
@@ -132,7 +133,6 @@ module.exports = (app) => {
       // 1. type_of_script
       // 2. list containing Path of the script
       //    and arguments for the script
-
       var process = await spawn("python3", [
         "./server/python/LED_placement.py",
         algorithm,

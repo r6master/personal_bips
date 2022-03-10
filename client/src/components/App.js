@@ -16,7 +16,7 @@ const SignupForm = lazy(() => import('./SignupForm'));
 const TermsOfService = lazy(() => import('./TermsOfService'));
 const DataUpload = lazy(() => import('./DataUpload'));
 const CoordDisplay = lazy(() => import('./CoordDisplay'));
-const PlacementByProduct = lazy(() => import('./PlacementByProduct'));
+const LedPlacement = lazy(() => import('./LedPlacement'));
 const UserList = lazy(() => import('./UserList'));
 
 const styles = {
@@ -116,7 +116,7 @@ class App extends Component {
                                 />
                                 <PrivateRouteWithModule
                                     path="/process/placement/product"
-                                    component={PlacementByProduct}
+                                    component={LedPlacement}
                                     featureID={6100}
                                 />
                                 <PrivateRouteWithModule

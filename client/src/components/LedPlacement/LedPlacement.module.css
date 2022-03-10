@@ -20,9 +20,7 @@
   margin-bottom: 5px;
 }
 
-.TopLayout {
-  display: flex;
-}
+
 
 .OkButton {
   margin-left: auto;
@@ -51,45 +49,14 @@
   border-bottom-color: #D5D5D5; */
 }
 
-.addButton {
-  float: right;
-  border: none;
-  /* height: 25px; */
-}
 
-.addButton :disabled {
-  display: none;
-}
-
-
-.resultButton {
-  float: left;
-  margin-top: 2px;
-  border: none;
-}
 
 .LEDLayoutMiddle {
   display: flex;
   flex-direction: column;
 }
 
-.LeftContents {
-  position: relative;
-  width: 40%;
-  padding-left: 5px;
-  float: left;
-}
 
-.LeftTop {
-  margin-bottom: 1rem;
-}
-
-.RightContents {
-  width: 60%;
-  margin: 1rem 0;
-  float: right;
-  overflow-y: auto;
-}
 
 .subTitle {
   margin-top: 5px;
@@ -246,3 +213,47 @@
   color: skyblue;
   font-size: 1rem;
 }
+
+/* Placement */
+
+.TopLayout {
+  display: flex;
+}
+
+.LeftContents {
+  position: relative;
+  width: 40%;
+  padding-left: 5px;
+  float: left;
+}
+
+.LeftTop {
+  margin-bottom: 1rem;
+}
+
+.RightContents {
+  width: 60%;
+  margin: 1rem 0;
+  float: right;
+  overflow-y: auto;
+}
+
+.addButton {
+  float: right;
+  border: none;
+  /* height: 25px; */
+}
+
+.addButton :disabled {
+  display: none;
+}
+
+
+.resultButton {
+  float: left;
+  margin-top: 2px;
+  margin-right: 1rem;
+  border: none;
+}
+
+/* End Placement */
