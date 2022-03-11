@@ -17,6 +17,7 @@ const BinQuantityHistory = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [placementId, setPlacementId] = useState('');
+    const [options, setOptions] = useState([]);
 
     useEffect(() => {
         dispatch(fetchPlacementResultData(product.selected_product));
@@ -31,6 +32,7 @@ const BinQuantityHistory = () => {
                 '/api/placement_detail?placement_id=' + selectedRows[0].id,
             );
             const { data } = request;
+
             dispatch(
                 setResultCoord(
                     data.sort((a, b) => {

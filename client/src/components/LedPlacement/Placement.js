@@ -2,7 +2,13 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './LedPlacement.module.css';
 import { Select, Input, Button, Radio, notification, Modal } from 'antd';
-import { resetResultCoord, setLEDPlacements } from '../../actions';
+import {
+    resetResultCoord,
+    setLEDPlacements,
+    resetLEDPlacements,
+    resetResult,
+    fetchPlacementResultData,
+} from '../../actions';
 import axios from 'axios';
 import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
@@ -10,7 +16,7 @@ import * as d3 from 'd3';
 import { setResult, setManualPlacement } from '../../actions';
 import ManualPlacementModal from '../Modals/ManualPlacementModal';
 import ConfirmModal from '../Common/ConfirmModal';
-import getResultCoord from '../../utils/getResultCoord';
+import { getResultCoord } from '../../utils/getResultCoord';
 
 const { Option } = Select;
 
@@ -573,6 +579,7 @@ const LEDPlacementByProduct = props => {
         result.forEach(element => {
             if (element.bin === bin) {
                 element['bin'] = e;
+
                 setBin(e);
             }
         });
@@ -601,6 +608,7 @@ const LEDPlacementByProduct = props => {
             order_number: null,
             product_code: product.selected_product,
             placement: coordOutput,
+            radius: radiusValue,
         });
 
         const { data } = request;
@@ -608,6 +616,7 @@ const LEDPlacementByProduct = props => {
         if (data === 'success') {
             // dispatch(resetResultCoord());
             setResultCoords([]);
+            dispatch(fetchPlacementResultData(product.selected_product));
             setIsSaveModal(false);
         } else {
             notification.error({
@@ -771,6 +780,7 @@ const LEDPlacementByProduct = props => {
                     </div>
                 </div>
 
+                {/* {placement.result.length !== 0 && ( */}
                 {showResultScreen && (
                     <div className={styles.RightContents}>
                         <span className={styles.title}>Placement result</span>

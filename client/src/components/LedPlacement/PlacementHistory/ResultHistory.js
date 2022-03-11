@@ -8,18 +8,25 @@ import { Button } from 'antd';
 import getResultCoord from '../../../utils/getResultCoord';
 import ConfirmModal from '../../Common/ConfirmModal';
 import LEDPlacementByProduct from '../Placement';
+import HistoryPlacement from './HistoryPlacement';
 
 const ResultHistory = props => {
     const [resultResult, setResultResult] = useState([]);
     const [isResultModal, setIsResultModal] = useState(false);
+    const [isPlacement, setIsPlacement] = useState(false);
     const [resultCoords, setResultCoords] = useState([]);
     const product = useSelector(state => state.product);
     const placement = useSelector(state => state.placement);
+    const history = useSelector(state => state.history);
     const inputEl = useRef([]);
     const resultRef = useRef(null);
     var led_xScale = null;
     var led_yScale = null;
     var led_result_svg = null;
+
+    useEffect(() => {
+        setIsPlacement(false);
+    }, [placement.placement_result_coord]);
 
     useEffect(() => {
         if (props.data === null) return;
@@ -90,17 +97,17 @@ const ResultHistory = props => {
                 .call(d3.axisRight(led_yScale));
 
             drawChart(led_svg, props.data[i], i);
-            // resultStr.push(
-            //     <div className={styles.resultViewResult} key={i}>
-            //         <br />
-            //         {'[' + props.data[i].quntity + ']   ' + props.data[i].slot}
-            //     </div>,
-            // );
+            resultStr.push(
+                <div className={styles.resultViewResult} key={i}>
+                    <br />
+                    {'[' + props.data[i].quntity + ']   ' + props.data[i].slot}
+                </div>,
+            );
         }
-        // setResultResult(resultStr);
-        setResultCoords(getResultCoord(placement));
+        setResultResult(resultStr);
+        // setResultCoords(getResultCoord(placement));
         return () => {};
-    }, [props.data]);
+    }, [props.data, placement]);
 
     const xMax = data => {
         return Math.max.apply(
@@ -189,6 +196,10 @@ const ResultHistory = props => {
         setIsResultModal(false);
     };
 
+    const onClickPlacement = () => {
+        setIsPlacement(true);
+    };
+
     return (
         <div className={styles.resultView}>
             <span className={styles.title}>Placement Result</span>
@@ -205,12 +216,11 @@ const ResultHistory = props => {
                     );
                 })}
             </div>
-            <div className={styles.resultViewResultFrame}>{resultCoords}</div>
-            {/* <div className={styles.resultViewResultFrame}>{resultResult}</div> */}
-            <div>
+            {/* <div className={styles.resultViewResultFrame}>{resultCoords}</div> */}
+            <div className={styles.resultViewResultFrame}>{resultResult}</div>
+            <div className={styles.historyPlacementButtons}>
                 {' '}
                 <Button
-                    // type="default"
                     type="primary"
                     onClick={onClickResult}
                     className={styles.resultButton}
@@ -218,15 +228,32 @@ const ResultHistory = props => {
                 >
                     See Result
                 </Button>
+                <Button
+                    type="primary"
+                    onClick={onClickPlacement}
+                    className={styles.resultButton}
+                    icon="plus"
+                >
+                    Additional Placement
+                </Button>
             </div>
             <ConfirmModal
                 title={'Result'}
                 visible={isResultModal}
                 onConfirm={onCancelResultModal}
                 onCancel={onCancelResultModal}
-                content={resultCoords}
-                // content={resultResult}
+                // content={resultCoords}
+                content={resultResult}
             />
+            {isPlacement
+                ? history.history_placements.map((item, index, { length }) => {
+                      if (index + 1 !== length) {
+                          return <HistoryPlacement key={index} />;
+                      } else {
+                          return <HistoryPlacement lastPlacement={true} key={index} />;
+                      }
+                  })
+                : null}
         </div>
     );
 };

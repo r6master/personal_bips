@@ -65,6 +65,15 @@ export const resetLEDPlacements = () => ({
     type: types.RESET_LED_PLACEMENTS,
 });
 
+export const setHistoryPlacements = placements => ({
+    type: types.SET_HISTORY_PLACEMENTS,
+    payload: placements,
+});
+
+export const resetHistoryPlacements = () => ({
+    type: types.RESET_HISTORY_PLACEMENTS,
+});
+
 export const setSelectedItem = element => ({
     type: types.SET_SELECTED_ITEM,
     payload: element,
@@ -239,4 +248,13 @@ export const setBinList = binList => dispatch => {
 
 export const resetBinList = () => ({
     type: types.RESET_BIN_LIST,
+});
+
+export const setHistoryResult = elements => ({
+    type: types.SET_HISTORY_RESULT,
+    payload: elements,
+});
+
+export const resetHistoryResult = () => ({
+    type: types.RESET_HISTORY_RESULT,
 });

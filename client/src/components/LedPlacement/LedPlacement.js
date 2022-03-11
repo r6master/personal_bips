@@ -4,7 +4,7 @@ import styles from './LedPlacement.module.css';
 import Placement from './Placement';
 import ProductListTable from '../Common/ProductListTable';
 import { Tabs } from 'antd';
-import PlacementHistory from './PlacementHistory/PlacementHistory';
+import History from './PlacementHistory/History';
 
 const { TabPane } = Tabs;
 
@@ -18,7 +18,7 @@ const PlacementByProduct = () => {
             </div>
             <Tabs type="card">
                 <TabPane tab="History" key="1">
-                    <PlacementHistory
+                    <History
                         data={placement.placement_result_coord}
                         selectedBin={placement.bin_list}
                     />
