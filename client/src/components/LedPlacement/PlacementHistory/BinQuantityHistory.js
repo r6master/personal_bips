@@ -1,17 +1,23 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import styles from '../PlacementByProduct.module.css';
+import styles from '../LedPlacement.module.css';
 import { Table, Button } from 'antd';
 import { AiTwotoneDelete } from 'react-icons/ai';
 
 import axios from 'axios';
 import { fetchPlacementResultData, setBinList, setResultCoord } from '../../../actions';
 import { useEffect } from 'react';
+import ConfirmModal from '../../Common/ConfirmModal';
+import { useState } from 'react';
 
 const BinQuantityHistory = () => {
     const dispatch = useDispatch();
     const placement = useSelector(state => state.placement);
     const product = useSelector(state => state.product);
+
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [placementId, setPlacementId] = useState('');
+    const [options, setOptions] = useState([]);
 
     useEffect(() => {
         dispatch(fetchPlacementResultData(product.selected_product));
@@ -26,6 +32,7 @@ const BinQuantityHistory = () => {
                 '/api/placement_detail?placement_id=' + selectedRows[0].id,
             );
             const { data } = request;
+
             dispatch(
                 setResultCoord(
                     data.sort((a, b) => {
@@ -37,15 +44,36 @@ const BinQuantityHistory = () => {
     };
 
     const handleDelete = async placement_id => {
+        setPlacementId(placement_id);
+        setIsModalOpen(true);
+
+        // const deletePlacement = await axios.delete('/api/placement', {
+        //     data: {
+        //         placement_id,
+        //     },
+        // });
+
+        // if (deletePlacement.data === 'success') {
+        //     dispatch(fetchPlacementResultData(product.selected_product));
+        // }
+    };
+
+    const onDeleteConfirm = async placementId => {
         const deletePlacement = await axios.delete('/api/placement', {
             data: {
-                placement_id,
+                placement_id: placementId,
+                // placement_id,
             },
         });
 
         if (deletePlacement.data === 'success') {
             dispatch(fetchPlacementResultData(product.selected_product));
+            onCancel();
         }
+    };
+
+    const onCancel = () => {
+        setIsModalOpen(false);
     };
 
     const columns = [
@@ -72,6 +100,8 @@ const BinQuantityHistory = () => {
         },
     ];
 
+    const deleteModalContent = <span>Are you sure you want delete this item?</span>;
+
     return (
         <div
             style={{
@@ -90,6 +120,14 @@ const BinQuantityHistory = () => {
                 columns={columns}
                 rowKey="id"
                 dataSource={product.selected_product ? placement.placement_result : null}
+            />
+            <ConfirmModal
+                title={'Delete'}
+                content={deleteModalContent}
+                visible={isModalOpen}
+                onConfirm={onDeleteConfirm}
+                onCancel={onCancel}
+                confirmTarget={placementId}
             />
         </div>
     );

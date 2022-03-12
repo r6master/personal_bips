@@ -1,10 +1,10 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import styles from './PlacementByProduct.module.css';
-import LEDPlacementByProduct from './LEDPlacementByProduct';
+import styles from './LedPlacement.module.css';
+import Placement from './Placement';
 import ProductListTable from '../Common/ProductListTable';
 import { Tabs } from 'antd';
-import PlacementHistory from './PlacementHistory/PlacementHistory';
+import History from './PlacementHistory/History';
 
 const { TabPane } = Tabs;
 
@@ -18,7 +18,7 @@ const PlacementByProduct = () => {
             </div>
             <Tabs type="card">
                 <TabPane tab="History" key="1">
-                    <PlacementHistory
+                    <History
                         data={placement.placement_result_coord}
                         selectedBin={placement.bin_list}
                     />
@@ -26,9 +26,9 @@ const PlacementByProduct = () => {
                 <TabPane tab="Placement" key="2">
                     {placement.led_placements.map((item, index, { length }) => {
                         if (index + 1 !== length) {
-                            return <LEDPlacementByProduct key={index} />;
+                            return <Placement key={index} />;
                         } else {
-                            return <LEDPlacementByProduct lastPlacement={true} key={index} />;
+                            return <Placement lastPlacement={true} key={index} />;
                         }
                     })}
                 </TabPane>

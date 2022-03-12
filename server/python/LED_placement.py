@@ -44,7 +44,7 @@ for i in coordinates_list:
         break
     #print(i)
     j = i.split(':')
-    #print(j)
+    # print(j)
     xy_coord = [float(j[1]), float(j[2])]
     e_for_weight = ''
     if len(j) <= 3:

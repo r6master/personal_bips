@@ -87,7 +87,7 @@ const placementReducer = (state = INITIAL_STATE, { type, payload }) => {
         case RESET_RESULT:
             return {
                 ...state,
-                result: {},
+                result: [],
             };
         case SET_BIN_LIST:
             return {

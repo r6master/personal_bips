@@ -63,21 +63,24 @@ const query = {
   get_placement_result_by_product_code: (product_code) =>
     pool.query(
       `
-      SELECT   inner_table.id,
+        SELECT inner_table.id,
         array_to_string(array_agg(quantity order BY quantity ASC), ':') AS bin_list,
-        inner_table.                                                       date_placement
+        inner_table.date_placement,
+        MAX(inner_table.radius) AS radius
         FROM (
         SELECT pl.id,
               pq.id AS quantity_id,
               pq.quantity,
-              pl.date_placement
+              pl.date_placement,
+              CASE WHEN pl.radius IS NOT NULL THEN pl.radius ELSE 10 END AS radius
         FROM   placement          AS pl
         JOIN   placement_quantity AS pq
         ON     pl.id = pq.placement_id
         WHERE  product_code = $1 ) AS inner_table
         GROUP BY inner_table.id,
         inner_table.date_placement 
-        ORDER BY bin_list, inner_table.date_placement `,
+        ORDER BY bin_list, inner_table.date_placement
+      `,
       [product_code]
     ),
 
@@ -135,11 +138,11 @@ const query = {
       [product_code]
     ),
 
-  create_placement: (user_id, product_code) =>
+  create_placement: (user_id, product_code, radius) =>
     pool.query(
-      `INSERT INTO placement(user_id, product_code)
-        VALUES  ($1, $2) RETURNING (id)`,
-      [user_id, product_code]
+      `INSERT INTO placement(user_id, product_code, radius)
+        VALUES  ($1, $2, $3) RETURNING (id)`,
+      [user_id, product_code, radius]
     ),
   create_placement_quantity: (placement_id, quantity) =>
     pool.query(

@@ -7,6 +7,7 @@ import dataUploadReducer from './data_upload_reducer';
 import manualPlacementReducer from './manual_placement_reducer';
 import displayReducer from './display_reducer';
 import productReducer from './product_reducer';
+import historyReducer from './history_reducer';
 
 // combine all the reducers into on rootReducer
 
@@ -26,6 +27,7 @@ const rootReducer = combineReducers({
     user_list: userListReducer,
     data_upload: dataUploadReducer,
     manual_placement: manualPlacementReducer,
+    history: historyReducer,
 });
 
 export default rootReducer;

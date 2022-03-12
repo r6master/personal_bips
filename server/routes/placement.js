@@ -74,15 +74,18 @@ module.exports = (app) => {
           });
         });
       };
+
       //프로미스 실행
-      promise1().then(
-        function (data) {
-          return res.status(200).send(data);
-        },
-        function (err) {
-          console.log(err); //아닌데
-        }
-      );
+      promise1()
+      .then((data) => {
+        return res.status(200).send(data);
+      })
+      .catch((e)=>{ 
+        console.log(e.message)
+        logger.error(`Error : ${e.message}`);
+        return res.status(400).send(e.message);
+      });
+      
     } catch (err) {
       logger.error(`Error : ${err}`);
       return res.status(400).send(err);
@@ -109,7 +112,8 @@ module.exports = (app) => {
         coords.rows.forEach((element) => {
           coordsParam += element.slot_name + ":";
           coordsParam += element.x + ":";
-          coordsParam += element.y + ":";
+          coordsParam += element.y;
+          // coordsParam += element.y + ":";
           coordsParam += ";";
         });
       } else {
@@ -132,7 +136,6 @@ module.exports = (app) => {
       // 1. type_of_script
       // 2. list containing Path of the script
       //    and arguments for the script
-
       var process = await spawn("python3", [
         "./server/python/LED_placement.py",
         algorithm,
@@ -204,7 +207,8 @@ module.exports = (app) => {
     try {
       const placement = await query.create_placement(
         req.user.id,
-        req.body.product_code
+        req.body.product_code,
+        req.body.radius
       );
       req.body.placement.forEach(async (element) => {
         const placement_quantity1 = await query.create_placement_quantity(
