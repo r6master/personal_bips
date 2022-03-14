@@ -5,9 +5,8 @@ import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
 import { useSelector } from 'react-redux';
 import { Button } from 'antd';
-import getResultCoord from '../../../utils/getResultCoord';
+
 import ConfirmModal from '../../Common/ConfirmModal';
-import LEDPlacementByProduct from '../Placement';
 import HistoryPlacement from './HistoryPlacement';
 
 const ResultHistory = props => {
@@ -157,7 +156,6 @@ const ResultHistory = props => {
             .attr('class', 'led1_dot') // Assign a class for styling
             .style('fill', '#' + (count < 6 ? color[count] : randomColor))
             .attr('cx', function (d, i) {
-                // console.log('cx', d);
                 return led_xScale(d.x);
             })
             .attr('cy', function (d) {
@@ -187,8 +185,6 @@ const ResultHistory = props => {
 
     const onClickResult = () => {
         if (product.selected_product === '' || placement.led_placements.length === 0) return;
-
-        // setResultCoords(getResultCoord(placement));
         setIsResultModal(true);
     };
 
@@ -242,7 +238,6 @@ const ResultHistory = props => {
                 visible={isResultModal}
                 onConfirm={onCancelResultModal}
                 onCancel={onCancelResultModal}
-                // content={resultCoords}
                 content={resultResult}
             />
             {isPlacement

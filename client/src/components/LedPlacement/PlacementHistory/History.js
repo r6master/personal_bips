@@ -12,10 +12,6 @@ function History(props) {
 
     useEffect(() => {
         initHistoryPlacement(product.selected_product);
-
-        // if (history.history_placements.length === 0) {
-        //     initHistoryPlacement(product.selected_product);
-        // }
     }, [history.selected_product]);
 
     const initHistoryPlacement = productCode => {

@@ -1,14 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './LedPlacement.module.css';
-import { Select, Input, Button, Radio, notification, Modal } from 'antd';
-import {
-    resetResultCoord,
-    setLEDPlacements,
-    resetLEDPlacements,
-    resetResult,
-    fetchPlacementResultData,
-} from '../../actions';
+import { Select, Input, Button, Radio, notification } from 'antd';
+import { setLEDPlacements, fetchPlacementResultData } from '../../actions';
 import axios from 'axios';
 import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
@@ -694,13 +688,14 @@ const LEDPlacementByProduct = props => {
                         {parentBin === null ? (
                             <div className={styles.title}>Placement</div>
                         ) : (
-                            <div className={styles.title}>
+                            <div className={styles.title} id="select_box">
                                 bin
                                 <Select
                                     onChange={onChangeBin}
                                     value={bin}
                                     style={{ width: 80 }}
                                     disabled={isBinSelectDisabled}
+                                    getPopupContainer={() => document.getElementById('select_box')}
                                 >
                                     {selectBinList}
                                 </Select>
