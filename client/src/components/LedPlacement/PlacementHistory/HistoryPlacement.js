@@ -1,22 +1,13 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from '../LedPlacement.module.css';
-import { Select, Input, Button, Radio, notification, Modal } from 'antd';
-import {
-    fetchPlacementResultData,
-    resetBinList,
-    resetLEDPlacements,
-    resetResult,
-    resetResultCoord,
-    setHistoryPlacements,
-    setHistoryResult,
-    setLEDPlacements,
-} from '../../../actions';
+import { Select, Input, Button, Radio, notification } from 'antd';
+import { fetchPlacementResultData, setHistoryPlacements, setHistoryResult } from '../../../actions';
 import axios from 'axios';
 import { select } from 'd3-selection';
 import { scaleLinear } from 'd3-scale';
 import * as d3 from 'd3';
-import { setResult, setManualPlacement } from '../../../actions';
+import { setManualPlacement } from '../../../actions';
 import ManualPlacementModal from '../../Modals/ManualPlacementModal';
 import ConfirmModal from '../../Common/ConfirmModal';
 import { getHistoryResultCoord } from '../../../utils/getResultCoord';
@@ -61,12 +52,6 @@ const HistoryPlacement = props => {
     const led2_ref = useRef(null);
     const led_ref = useRef(null);
 
-    // useEffect(() => {
-    //     dispatch(resetResult());
-
-    //     initLEDPlacement(product.selected_product);
-    // }, []);
-
     useEffect(() => {
         if (product.selected_product) {
             setShowResultScreen(false);
@@ -76,6 +61,7 @@ const HistoryPlacement = props => {
         }
     }, [product.selected_product]);
 
+    // Initialize re-placement
     useEffect(() => {
         const children = [];
         for (let i = 0; i < placement.placement_result_coord.length; i++) {
@@ -85,6 +71,8 @@ const HistoryPlacement = props => {
     }, [placement.placement_result_coord.length]);
 
     useEffect(() => {
+        setRadiusValue(history.selected_bin_history.radius);
+
         let coordStr = '';
         let results = [];
         if (history.history_placements.length === 1) {
@@ -99,14 +87,12 @@ const HistoryPlacement = props => {
                     }));
 
                     results = [...results, { quantity, bin: '2', id: i, coords }];
-                    // results.push(obj);
 
                     setInitResult(results);
                 }
             }
 
             const selectedBin = placement.placement_result_coord[initBin];
-            // const selectedBin = placement.placement_result_coord[e - 1];
             const slotNames = selectedBin.slot.split(',');
 
             const coords = selectedBin.coord.map((element, index) => ({
@@ -118,11 +104,11 @@ const HistoryPlacement = props => {
                 coordStr += item.x + ':';
                 coordStr += item.y + ':';
                 coordStr += ';';
-                // coordStr += item.string_restriction + ';';
             });
             setInitCoords(coordStr);
         }
     }, [initBin]);
+    //////////////////////
 
     useEffect(() => {
         if (history.history_placements.length > 1) {
@@ -167,22 +153,13 @@ const HistoryPlacement = props => {
             setBin1Value(0);
             setBin2Value(0);
             setAlgorithmValue('2');
-            setRadiusValue(0);
+            // setRadiusValue(0);
             setRadiusResultValue(0);
         }
 
         return () => {};
     }, [history.history_placements, parentBin]);
 
-    const initLEDPlacement = productCode => {
-        dispatch(fetchPlacementResultData(productCode));
-        let result = [];
-        let obj = {};
-        obj['bin'] = '0';
-        obj['bin_coords'] = 'null';
-        result.push(obj);
-        dispatch(setLEDPlacements(result));
-    };
     const xMax = data => {
         return Math.max.apply(
             Math,
@@ -773,13 +750,14 @@ const HistoryPlacement = props => {
             <div className={styles.LEDLayoutMiddle}>
                 <div className={styles.LeftContents}>
                     <div className={styles.LeftTop}>
-                        <div className={styles.title}>
+                        <div className={styles.title} id="select_box">
                             bin
                             <Select
                                 onChange={onChangeBin}
                                 value={bin}
                                 style={{ width: 80 }}
                                 disabled={isBinSelectDisabled}
+                                getPopupContainer={() => document.getElementById('select_box')}
                             >
                                 {selectBinList}
                             </Select>

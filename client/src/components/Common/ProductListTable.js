@@ -11,7 +11,6 @@ import {
     fetchPlacementResultData,
     setLEDPlacements,
     resetBinList,
-    resetLEDPlacements,
     resetResult,
 } from '../../actions';
 

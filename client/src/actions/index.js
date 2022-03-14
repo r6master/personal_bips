@@ -258,3 +258,12 @@ export const setHistoryResult = elements => ({
 export const resetHistoryResult = () => ({
     type: types.RESET_HISTORY_RESULT,
 });
+
+export const setSelectedBinHistory = element => ({
+    type: types.SET_SELECTED_BIN_HISTORY,
+    payload: element,
+});
+
+export const resetSelectedBinHistory = () => ({
+    type: types.RESET_SELECTED_BIN_HISTORY,
+});

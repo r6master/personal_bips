@@ -5,7 +5,12 @@ import { Table, Button } from 'antd';
 import { AiTwotoneDelete } from 'react-icons/ai';
 
 import axios from 'axios';
-import { fetchPlacementResultData, setBinList, setResultCoord } from '../../../actions';
+import {
+    fetchPlacementResultData,
+    setBinList,
+    setResultCoord,
+    setSelectedBinHistory,
+} from '../../../actions';
 import { useEffect } from 'react';
 import ConfirmModal from '../../Common/ConfirmModal';
 import { useState } from 'react';
@@ -17,7 +22,7 @@ const BinQuantityHistory = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [placementId, setPlacementId] = useState('');
-    const [options, setOptions] = useState([]);
+    // const [options, setOptions] = useState([]);
 
     useEffect(() => {
         dispatch(fetchPlacementResultData(product.selected_product));
@@ -33,6 +38,7 @@ const BinQuantityHistory = () => {
             );
             const { data } = request;
 
+            dispatch(setSelectedBinHistory(selectedRows[0]));
             dispatch(
                 setResultCoord(
                     data.sort((a, b) => {
@@ -46,16 +52,6 @@ const BinQuantityHistory = () => {
     const handleDelete = async placement_id => {
         setPlacementId(placement_id);
         setIsModalOpen(true);
-
-        // const deletePlacement = await axios.delete('/api/placement', {
-        //     data: {
-        //         placement_id,
-        //     },
-        // });
-
-        // if (deletePlacement.data === 'success') {
-        //     dispatch(fetchPlacementResultData(product.selected_product));
-        // }
     };
 
     const onDeleteConfirm = async placementId => {
