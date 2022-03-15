@@ -798,9 +798,6 @@ const HistoryPlacement = props => {
                             <Radio style={radioStyle} value={'1'}>
                                 Energy algorithm with1bin
                             </Radio>
-                            <Radio style={radioStyle} value={'6'}>
-                                superpixels
-                            </Radio>
                         </Radio.Group>
                     </div>
 
