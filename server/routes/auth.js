@@ -16,7 +16,7 @@ module.exports = (app) => {
                 // 인증이 실패했거나 유저 데이터가 없다면 에러 발생
                 if (authError) {
                     res.status(200).json({
-                        message: authError,
+                        message: authError.message,
                     });
                     return;
                 }

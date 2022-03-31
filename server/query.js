@@ -41,10 +41,10 @@ const query = {
     pool.query("UPDATE users SET is_email_auth = TRUE WHERE email = $1", [
       email,
     ]),
-  create_coord: (product_code, slot_name, x, y) =>
+  create_coord: (product_name, product_code, slot_name, x, y) =>
     pool.query(
-      "INSERT INTO product_coord (product_code, slot_name, x, y) VALUES ($1, $2, $3, $4);",
-      [product_code, slot_name, x, y]
+      "INSERT INTO product_coord (product_name, product_code, slot_name, x, y) VALUES ($1, $2, $3, $4, $5);",
+      [product_name, product_code, slot_name, x, y]
     ),
   delete_coord: (product_codes) =>
     pool.query(`
@@ -180,11 +180,11 @@ const query = {
 
   get_product_list: () =>
     pool.query(`
-        SELECT product_code, count(product_code) AS count
-        FROM product_coord
-        GROUP BY product_code
-        ORDER BY product_code;
-        `),
+      SELECT product_name, product_code, count(product_code) AS count
+      FROM product_coord
+      GROUP BY product_name, product_code
+      ORDER BY product_name, product_code;
+      `),
   get_slot_list: (product_code) =>
     pool.query(
       `

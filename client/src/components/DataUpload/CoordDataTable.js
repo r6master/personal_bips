@@ -10,6 +10,7 @@ const excelDefinition = {
     headerRowIndex: 1,
     dataRowIndex: 2,
     header: {
+        product_name: '제품명',
         product_code: '제품코드',
         slot_name: '슬롯명',
         x: 'x',
