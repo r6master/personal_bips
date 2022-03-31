@@ -115,6 +115,14 @@ function ProductListTable(props) {
 
     const columns = [
         {
+            title: '생산품목명',
+            dataIndex: 'product_name',
+            key: 'product_name',
+            width: '55%',
+            sorter: (a, b) => a.product_name.localeCompare(b.product_name),
+            ...getColumnSearchProps('product_name'),
+        },
+        {
             title: '생산품목코드',
             dataIndex: 'product_code',
             key: 'product_code',
