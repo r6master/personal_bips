@@ -65,7 +65,7 @@ module.exports = app => {
             </div>
             <div>
               <p>Your password has been updated successfully!</p>
-              <a href='${config.server_address}' style='text-decoration: none;'>
+              <a href='${config.server_address_web}' style='text-decoration: none;'>
                 <button style='padding: 1em; background-color: #1890ff; border-radius: 0.5em; border: none; color: white'>Go to login</button>
               </a>
             </div>
