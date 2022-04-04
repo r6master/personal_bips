@@ -58,7 +58,7 @@ module.exports = app => {
             </div>
             <div>
               <p>Your email ${email} has been successfully verified.</p>
-              <a href='${config.server_address}' style='text-decoration: none;'>
+              <a href='${config.server_address_web}' style='text-decoration: none;'>
                 <button style='padding: 1em; background-color: #1890ff; border-radius: 0.5em; border: none; color: white'>Go to login</button>
               </a>
             </div>
@@ -95,7 +95,7 @@ module.exports = app => {
             <p>We've received a request to verify your email account.</p>
             <p>Click the link below to verify the email address. This link will expire in 1 hour.</p>
             <button style='padding: 1em; background-color: #1890ff; border-radius: 0.5em; border: none'>
-              <a href='${config.server_address}/api/request_verification?token=${token}' style='text-decoration: none; color: white'>VERIFY</a>
+              <a href='${config.server_address_web}/api/request_verification?token=${token}' style='text-decoration: none; color: white'>VERIFY</a>
             </button>
             <p>If you didn't ask for verification, you can discard this email.</p>
             <p>Thank you,</p>
