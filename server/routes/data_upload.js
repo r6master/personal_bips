@@ -16,13 +16,15 @@ module.exports = (app) => {
       for (let i = 0; i < req.body.data.length; i++) {
         let element = req.body.data[i];
         try {
-          await query.create_coord(
-            element.product_name,
-            element.product_code,
-            element.slot_name,
-            element.x,
-            element.y
-          );
+          if (element.product_code != undefined) {
+            await query.create_coord(
+              element.product_name.trim(),
+              element.product_code.trim(),
+              element.slot_name.trim(),
+              element.x,
+              element.y
+            );
+          }
         } catch (db_error) {
           logger.error(db_error.detail || db_error.message);
           errorList.push(db_error.detail || db_error.message);
