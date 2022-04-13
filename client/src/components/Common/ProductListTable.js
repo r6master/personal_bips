@@ -2,6 +2,9 @@ import { Table, Input, Button, Icon } from 'antd';
 import React, { useRef, useState, useEffect } from 'react';
 import Highlighter from 'react-highlight-words';
 import { useDispatch, useSelector } from 'react-redux';
+import ConfirmModal from './ConfirmModal';
+import { AiTwotoneDelete } from 'react-icons/ai';
+import axios from 'axios';
 import {
     resetCoordinates,
     resetSelectedProduct,
@@ -22,6 +25,8 @@ function ProductListTable(props) {
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
     const [selectedRowKeys, setSelectedRowKeys] = useState([]);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [productCode, setProductCode] = useState('');
 
     useEffect(() => {
         dispatch(fetchProductList());
@@ -55,6 +60,29 @@ function ProductListTable(props) {
         type: 'radio',
         selectedRowKeys,
         onChange: onSelectChange,
+    };
+
+    const handleDelete = async product_code => {
+        setProductCode(product_code);
+        setIsModalOpen(true);
+    };
+
+    const onDeleteConfirm = async productCode => {
+        const deletePlacement = await axios.delete('/api/coord', {
+            data: {
+                product_code: productCode
+            },
+        });
+
+        if (deletePlacement.data === 'success') {
+            dispatch(fetchProductList());
+            dispatch(resetSelectedProduct());
+            onCancel();
+        }
+    };
+
+    const onCancel = () => {
+        setIsModalOpen(false);
     };
 
     const getColumnSearchProps = dataIndex => ({
@@ -118,7 +146,7 @@ function ProductListTable(props) {
             title: '생산품목명',
             dataIndex: 'product_name',
             key: 'product_name',
-            width: '55%',
+            width: '40%',
             sorter: (a, b) => a.product_name.localeCompare(b.product_name),
             ...getColumnSearchProps('product_name'),
         },
@@ -126,7 +154,7 @@ function ProductListTable(props) {
             title: '생산품목코드',
             dataIndex: 'product_code',
             key: 'product_code',
-            width: '55%',
+            width: '40%',
             sorter: (a, b) => a.product_code.localeCompare(b.product_code),
             ...getColumnSearchProps('product_code'),
         },
@@ -134,9 +162,26 @@ function ProductListTable(props) {
             title: 'Slots',
             dataIndex: 'count',
             key: 'count',
-            width: '30%',
+            width: '20%',
             sorter: (a, b) => a.count.localeCompare(b.count),
             ...getColumnSearchProps('count'),
+        },
+        {
+            title: '',
+            key: 'action',
+            width: '50px',
+            align: 'center',
+            render: record => {
+                if(props.isDeletable == true) {
+                return (
+                    <Button type="link" onClick={() => handleDelete(record.product_code)}>
+                        <AiTwotoneDelete size="1rem" />
+                    </Button>
+                );
+                } else {
+                    return null
+                }
+            },
         },
     ];
 
@@ -151,11 +196,13 @@ function ProductListTable(props) {
         setSearchText('');
     };
 
+    const deleteModalContent = <span>Are you sure you want delete this product?</span>;
+
     return (
         <div
             style={{
-                width: '400px',
-                // height: '500px',
+                width: '100%',
+                height: '40%'
             }}
         >
             <Table
@@ -167,6 +214,16 @@ function ProductListTable(props) {
                 columns={columns}
                 dataSource={productData.product_list}
             />
+            {props.isDeletable == true &&
+                <ConfirmModal
+                    title={'Delete'}
+                    content={deleteModalContent}
+                    visible={isModalOpen}
+                    onConfirm={onDeleteConfirm}
+                    onCancel={onCancel}
+                    confirmTarget={productCode}
+            />
+            }
         </div>
     );
 }

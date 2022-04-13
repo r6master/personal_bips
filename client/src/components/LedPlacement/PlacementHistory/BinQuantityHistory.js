@@ -87,6 +87,7 @@ const BinQuantityHistory = () => {
             width: '50px',
             align: 'center',
             render: record => {
+                console.log(record)
                 return (
                     <Button type="link" onClick={() => handleDelete(record)}>
                         <AiTwotoneDelete size="1rem" />

@@ -91,7 +91,7 @@ function CoordinatesTable(props) {
             title: 'Slot.',
             dataIndex: 'slot_name',
             key: 'slot_name',
-            width: '20%',
+            width: '40%',
             sorter: (a, b) => a.slot_name.localeCompare(b.slot_name),
             ...getColumnSearchProps('slot_name'),
         },
@@ -99,7 +99,7 @@ function CoordinatesTable(props) {
             title: 'X.',
             dataIndex: 'x',
             key: 'x',
-            width: '35%',
+            width: '20%',
             sorter: (a, b) => a.x.localeCompare(b.x),
             // ...getColumnSearchProps('x'),
         },
@@ -107,7 +107,7 @@ function CoordinatesTable(props) {
             title: 'Y.',
             dataIndex: 'y',
             key: 'y',
-            width: '35%',
+            width: '20%',
             sorter: (a, b) => a.y.localeCompare(b.y),
             // ...getColumnSearchProps('y'),
         },
@@ -116,7 +116,7 @@ function CoordinatesTable(props) {
     return (
         <div
             style={{
-                width: '500px',
+                width: '100%',
             }}
         >
             <Table

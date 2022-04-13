@@ -9,7 +9,7 @@ function CoordDisplay(props) {
         <div className={styles.Mainlayout}>
             <div>
                 <span className={styles.mainTitle}>Product list</span>
-                <ProductListTable />
+                <ProductListTable isDeletable={true} />
             </div>
             <div>
                 <span className={styles.mainTitle}>Coordinates</span>
