@@ -6,25 +6,37 @@ module.exports = (app) => {
   app.post("/api/data_upload_coord", isLoggedIn, async (req, res) => {
     try {
       var errorList = [];
-      // 1. delete pre-defined coords
-      let product_codes = req.body.data.map(
-        (coord) => `'${coord.product_code}'`
-      );
-      await query.delete_coord([...new Set(product_codes)]);
+      //1. refined data
+      let products = req.body.data.filter(
+        (coord) => (coord.product_code != undefined && coord.product_code.length > 0)
+      ).map((coord)=>{
+        return {...coord, 
+          product_name: coord.product_name.trim(),
+          product_code: coord.product_code.trim(),
+          slot_name: coord.slot_name.trim(),
+        }
+      })
+
+      if (products.length == 0) {
+        return res.status(200).send({
+          message: `there is no data to uploaded`,
+          errorList: null,
+        });
+      }
+    // 1. delete pre-defined coords
+      await query.delete_coord(products.map(coord=>`'${coord.product_code}'`));
 
       // 2. insert coords
-      for (let i = 0; i < req.body.data.length; i++) {
-        let element = req.body.data[i];
+      for (let i = 0; i < products.length; i++) {
+        let element = products[i];
         try {
-          if (element.product_code != undefined) {
-            await query.create_coord(
-              element.product_name.trim(),
-              element.product_code.trim(),
-              element.slot_name.trim(),
-              element.x,
-              element.y
-            );
-          }
+          await query.create_coord(
+            element.product_name,
+            element.product_code,
+            element.slot_name,
+            element.x,
+            element.y
+          );
         } catch (db_error) {
           logger.error(db_error.detail || db_error.message);
           errorList.push(db_error.detail || db_error.message);
@@ -43,6 +55,18 @@ module.exports = (app) => {
           errorList: errorList,
         });
       }
+    } catch (err) {
+      logger.error(`Error : ${err}`);
+      return res.status(400).send(err);
+    }
+  });
+  app.delete("/api/coord", isLoggedIn, async (req, res) => {
+    try {
+      const { product_code } = req.body;
+
+      await query.delete_coord([`'${product_code}'`]);
+
+      return res.status(200).send("success");
     } catch (err) {
       logger.error(`Error : ${err}`);
       return res.status(400).send(err);
