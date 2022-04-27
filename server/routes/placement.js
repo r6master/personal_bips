@@ -77,15 +77,14 @@ module.exports = (app) => {
 
       //프로미스 실행
       promise1()
-      .then((data) => {
-        return res.status(200).send(data);
-      })
-      .catch((e)=>{ 
-        console.log(e.message)
-        logger.error(`Error : ${e.message}`);
-        return res.status(400).send(e.message);
-      });
-      
+        .then((data) => {
+          return res.status(200).send(data);
+        })
+        .catch((e) => {
+          console.log(e.message);
+          logger.error(`Error : ${e.message}`);
+          return res.status(400).send(e.message);
+        });
     } catch (err) {
       logger.error(`Error : ${err}`);
       return res.status(400).send(err);
@@ -121,7 +120,7 @@ module.exports = (app) => {
       }
 
       let paramRadius = null;
-      if (isNaN(radius)) {
+      if (isNaN(parseInt(radius))) {
         paramRadius = 0;
       } else {
         paramRadius = radius;
