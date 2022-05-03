@@ -402,6 +402,18 @@ const HistoryPlacement = props => {
                         else if (i === 1) element['bin2'] = bin2Value;
                     }
 
+                    //validate for Nearest distance algorithm
+                    if (
+                        element['algorithm'] === '3' &&
+                        (element['bin1'] === '1' || element['bin2'] === '1')
+                    ) {
+                        notification.error({
+                            message: '2개 이상의 bin을 배치해야 합니다',
+                        });
+                        setLoading(false);
+                        return;
+                    }
+
                     const request = await axios.put('/api/placement_execution', {
                         product_code: element['product_code'],
                         algorithm: element['algorithm'],
@@ -415,6 +427,8 @@ const HistoryPlacement = props => {
 
                     const { data } = request;
 
+                    const radius = parseInt(data.radius) ? data.radius : 0;
+
                     if (data.message === 'success') {
                         setShowResultScreen(true);
                         notification.success({
@@ -424,10 +438,11 @@ const HistoryPlacement = props => {
 
                         element['bin1_coords'] = data.bin1_coords;
                         element['bin2_coords'] = data.bin2_coords;
-                        element['radius'] = data.radius;
+                        element['radius'] = radius;
 
                         //페이지 이동
-                        setRadiusValue(data.radius);
+                        setRadiusValue(radius);
+                        // setRadiusValue(data.radius);
                         setRadiusResultValue(data.radiusResult);
 
                         //배치 표출

@@ -345,6 +345,18 @@ const LEDPlacementByProduct = props => {
                         else if (i === 1) element['bin2'] = bin2Value;
                     }
 
+                    //validate for Nearest distance algorithm
+                    if (
+                        element['algorithm'] === '3' &&
+                        (element['bin1'] === '1' || element['bin2'] === '1')
+                    ) {
+                        notification.error({
+                            message: '2개 이상의 슬롯이 할당되어야 합니다',
+                        });
+                        setLoading(false);
+                        return;
+                    }
+
                     const request = await axios.put('/api/placement_execution', {
                         product_code: element['product_code'],
                         algorithm: element['algorithm'],
