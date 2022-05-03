@@ -8,12 +8,12 @@ module.exports = (app) => {
       var errorList = [];
       //1. refined data
       let products = req.body.data.filter(
-        (coord) => (coord.product_code != undefined && coord.product_code.length > 0)
+        (coord) => (coord.product_code != undefined && String(req.body.data[0].product_code).length > 0)
       ).map((coord)=>{
         return {...coord, 
-          product_name: coord.product_name.trim(),
-          product_code: coord.product_code.trim(),
-          slot_name: coord.slot_name.trim(),
+          product_name: String(coord.product_name).trim(),
+          product_code: String(coord.product_code).trim(),
+          slot_name: String(coord.slot_name).trim(),
         }
       })
 
