@@ -182,7 +182,7 @@ module.exports = (app) => {
             message: "success",
             bin1_coords: coords1.rows,
             bin2_coords: coords2.rows,
-            radius: data.toString().split(";")[2],
+            radius: Number(data.toString().split(";")[2]),
             radiusResult: data.toString().split(";")[3],
           });
         }
