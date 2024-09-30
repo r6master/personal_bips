@@ -1,10 +1,6 @@
-const fs = require('fs');
-const mv = require('mv');
 const multer = require('multer');
 const { isLoggedIn } = require('./middleware');
-const query = require('../query');
 const upload_dir = 'PATH';
-const excel = require("exceljs");
 const storage = multer.diskStorage({
     destination: (_req, _file, cb) => {
         cb(null, upload_dir);

@@ -18,6 +18,7 @@ const passport = require("passport");
 const passportConfig = require("./server/services/passport");
 passportConfig(passport);
 
+//API limits
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 Minutes
   max: 100, // 100 login attempts
@@ -27,6 +28,7 @@ const app = express();
 
 app.use(cors());
 app.use(helmet());
+//file upload limits
 app.use(
   express.json({
     limit: "100mb",
@@ -64,7 +66,6 @@ app.use(
 );
 
 // Import api routes
-// require('./server/routes')(app);
 require("./server/routes/auth")(app);
 require("./server/routes/email_verification")(app);
 require("./server/routes/files")(app);
@@ -73,8 +74,6 @@ require("./server/routes/profile")(app);
 require("./server/routes/reset_password")(app);
 require("./server/routes/update_password")(app);
 require("./server/routes/data_upload")(app);
-// require('./server/routes/order_master')(app);
-// require("./server/routes/allocation")(app);
 require("./server/routes/placement")(app);
 
 app.use((err, _req, res, _next) => {
@@ -95,6 +94,7 @@ if (process.env.NODE_ENV === "production") {
   );
 }
 
+//default port
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   logger.info(`Server listening on port: ${PORT}`);

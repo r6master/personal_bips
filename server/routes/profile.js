@@ -1,5 +1,3 @@
-const passport = require('passport');
-const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const { isLoggedIn } = require('./middleware');
 const query = require('../query');

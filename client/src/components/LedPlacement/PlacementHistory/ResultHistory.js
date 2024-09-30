@@ -13,7 +13,6 @@ const ResultHistory = props => {
     const [resultResult, setResultResult] = useState([]);
     const [isResultModal, setIsResultModal] = useState(false);
     const [isPlacement, setIsPlacement] = useState(false);
-    const [resultCoords, setResultCoords] = useState([]);
     const product = useSelector(state => state.product);
     const placement = useSelector(state => state.placement);
     const history = useSelector(state => state.history);
@@ -104,7 +103,6 @@ const ResultHistory = props => {
             );
         }
         setResultResult(resultStr);
-        // setResultCoords(getResultCoord(placement));
         return () => {};
     }, [props.data, placement]);
 

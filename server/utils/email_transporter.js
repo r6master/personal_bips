@@ -22,7 +22,7 @@ const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
         type: 'OAuth2',
-        user: 'zinnotech01@zinnotech.com',
+        user: 'production@baelux.com',
         clientId: keys.client_id,
         clientSecret: keys.client_secret,
         refreshToken: keys.refresh_token,

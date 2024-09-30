@@ -22,7 +22,6 @@ const BinQuantityHistory = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [placementId, setPlacementId] = useState('');
-    // const [options, setOptions] = useState([]);
 
     useEffect(() => {
         dispatch(fetchPlacementResultData(product.selected_product));

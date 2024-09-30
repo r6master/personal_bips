@@ -11,7 +11,6 @@ function CoordinatesTable(props) {
     const product = useSelector(state => state.product);
     const [searchText, setSearchText] = useState('');
     const [searchedColumn, setSearchedColumn] = useState('');
-    // const [selectedRowKeys, setSelectedRowKeys] = useState([]);
 
     useEffect(() => {
         if (product.selected_product) {
