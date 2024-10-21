@@ -44,12 +44,12 @@ class LoginForm extends Component {
                 const { email, password } = value;
 
                 // 현재 로그인한 기기의 ip 주소 요청
-                const ipAddress = await axios.get('https://api.ipify.org');
+                //const ipAddress = await axios.get('https://api.ipify.org');
                 const formData = {
                     email: email.toLowerCase().trim(),
                     password: password.trim(),
                     module_id: '317fc55a-2a0c-4d57-8619-91137e664c48',
-                    ip_address: ipAddress.data,
+                    ip_address: null,//ipAddress.data,
                     mac_address: null,
                 };
                 try {
